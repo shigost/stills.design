@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#faf6f4" />
+<meta property="og:title" content="Alyssa Stills, Creative Technologist" />
+<meta property="og:description" content="I design and ship complete consumer products, end to end. Open to full-time & select contract work." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a8625c'/><text x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23faf6f4' text-anchor='middle'>A</text></svg>" />
+<title>Alyssa Stills, Creative Technologist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1a1418;
+    --ink-soft: #6b5f66;
+    --paper: #faf6f4;
+    --paper-2: #f5edea;
+    --blush: #f3e3df;
+    --rose: #c8857f;
+    --rose-deep: #a8625c;
+    --line: #e7dad6;
+    --max: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--paper);
+    color-scheme: light only;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    min-height: 100vh;
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  @media (min-width: 700px) { .wrap { padding: 0 40px; } }
+
+  /* ---------- HERO ---------- */
+  header {
+    padding: clamp(72px, 14vh, 160px) 0 clamp(56px, 11vh, 130px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-size: clamp(0.68rem, 2vw, 0.75rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(2.6rem, 11vw, 5.8rem);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+
+  h1 em { font-style: italic; color: var(--rose-deep); }
+
+  .lede {
+    margin-top: 28px;
+    max-width: 32ch;
+    font-size: clamp(1.02rem, 3.5vw, 1.3rem);
+    color: var(--ink-soft);
+  }
+
+  .avail {
+    margin-top: 32px;
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    color: var(--rose-deep);
+    font-weight: 500;
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--paper-2);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about { padding: clamp(56px, 9vh, 90px) 0 8px; }
+  .about-text {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 4.5vw, 1.7rem);
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  .about-photo { margin-bottom: 28px; }
+  .about-photo img {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+
+  @media (min-width: 760px) {
+    .about {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: var(--max);
+    }
+    .about-photo { margin-bottom: 0; }
+    .about-photo img { max-width: 260px; }
+  }
+
+  /* ---------- WORK ---------- */
+  .work-label {
+    padding: clamp(48px, 8vh, 72px) 0 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: clamp(40px, 7vw, 60px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project:last-of-type { border-bottom: none; }
+
+  .num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--rose);
+  }
+
+  .p-body { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+
+  .p-shot {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blush), var(--paper-2));
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .p-shot .ph {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 600;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .p-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 7vw, 2.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .p-one {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.08rem, 4vw, 1.35rem);
+    color: var(--rose-deep);
+    margin-top: 10px;
+    line-height: 1.3;
+  }
+
+  .p-what {
+    margin-top: 20px;
+    max-width: 56ch;
+    color: var(--ink-soft);
+    font-size: clamp(0.98rem, 3vw, 1.02rem);
+  }
+
+  .p-role {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 0;
+  }
+
+  .p-role span {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 12px;
+    flex-basis: 100%;
+  }
+
+  .p-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-bottom: 1.5px solid var(--rose);
+    padding: 4px 0;
+    min-height: 24px;
+    transition: gap 0.25s ease, color 0.25s ease;
+  }
+
+  .p-link .arr { transition: transform 0.25s ease; }
+
+  @media (hover: hover) {
+    .p-link:hover { gap: 14px; color: var(--rose-deep); }
+    .p-link:hover .arr { transform: translateX(2px); }
+  }
+
+  /* desktop two-column project layout */
+  @media (min-width: 760px) {
+    .project { grid-template-columns: 56px 1fr; gap: 28px; }
+    .num { padding-top: 8px; font-size: 1.1rem; }
+    .p-body { grid-template-columns: 1fr 0.82fr; gap: 48px; }
+  }
+
+  /* ---------- CLIENTS ---------- */
+  .clients { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+  .clients-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .client-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 22px; }
+
+  @media (min-width: 620px) {
+    .client-list { grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  }
+
+  .client-list li { display: flex; flex-direction: column; gap: 6px; }
+
+  .c-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; font-weight: 400; }
+  .c-what { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; max-width: 40ch; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: clamp(64px, 11vh, 120px) 0 clamp(56px, 9vh, 96px);
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+  }
+
+  .foot-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  @media (min-width: 620px) {
+    .foot-grid { flex-direction: row; align-items: flex-end; }
+  }
+
+  .foot-cta {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 6vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .foot-cta a {
+    color: var(--rose-deep);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--line);
+    transition: border-color 0.25s;
+    word-break: break-word;
+  }
+
+  @media (hover: hover) { .foot-cta a:hover { border-color: var(--rose); } }
+
+  .foot-links { display: flex; flex-direction: column; gap: 10px; }
+
+  @media (min-width: 620px) { .foot-links { text-align: right; gap: 8px; } }
+
+  .foot-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 4px 0;
+    min-height: 24px;
+    transition: color 0.2s;
+  }
+
+  @media (hover: hover) { .foot-links a:hover { color: var(--ink); } }
+
+  /* ---------- REVEAL ---------- */
+  /* visible by default; animation only applies when JS adds .js-anim to <html> */
+  .js-anim .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js-anim .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-anim .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body style="background:#faf6f4;color:#1a1418;">
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow reveal">Alyssa Stills, Creative Technologist</p>
+      <h1 class="reveal">I design and ship<br />consumer products,<br /><em>end to end.</em></h1>
+      <p class="lede reveal">Design-first, from concept and brand through to a working, shipped product.</p>
+      <p class="avail reveal">Open to full-time &amp; select contract work</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="about reveal">
+      <div class="about-photo">
+        <img src="images/alyssa-2.jpg" alt="Alyssa Stills" />
+      </div>
+      <p class="about-text">I'm a creative technologist who designs and ships complete consumer products: brand, interface, and a working build. I own the whole arc, from concept and product direction through design to a live, functioning app, and I use AI as leverage to move from idea to shipped at a speed most solo builders can't match. Creative Computing degree from SMU.</p>
+    </section>
+
+    <p class="work-label reveal">Selected Work</p>
+
+    <article class="project reveal">
+      <div class="num">01</div>
+      <div>
+        <div class="p-body">
+          <div>
+            <h2 class="p-name">Razzi</h2>
+            <p class="p-one">On-demand photographer booking, the Uber for photography.</p>
+            <p class="p-what">A marketplace product connecting people with photographers in seconds, covering discovery, scheduling, and booking in one flow. I designed the full product, brand, and interface, then built it into a working app, using AI to move fast through the build.</p>
+            <p class="p-role"><span>Role</span>Product design · brand · UI · end-to-end build</p>
+            <a class="p-link" href="https://razzi.pics" target="_blank" rel="noopener">razzi.pics <span class="arr">→</span></a>
+          </div>
+          <div class="p-shot">
+            <img src="images/razzi.png" alt="Razzi app interface showing photographer session booking" />
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="num">02</div>
+      <div>
+        <div class="p-body">
+          <div>
+            <h2 class="p-name">Project Archive</h2>
+            <p class="p-one">A private memory-keeping platform. Presence, not performance.</p>
+            <p class="p-what">A working platform for the moments that don't belong on social media, built as a deliberate alternative to algorithmic public feeds. I led the product direction and design system end to end, with AI accelerating the engineering.</p>
+            <p class="p-role"><span>Role</span>Product direction · design system · UI · end-to-end build</p>
+            <a class="p-link" href="https://projectarchive.app" target="_blank" rel="noopener">projectarchive.app <span class="arr">→</span></a>
+          </div>
+          <div class="p-shot">
+            <img src="images/project-archive.png" alt="Project Archive landing page, Your Private Sanctuary" />
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="num">03</div>
+      <div>
+        <div class="p-body">
+          <div>
+            <h2 class="p-name">Studio Stills</h2>
+            <p class="p-one">A creative studio for brand, product, and digital work.</p>
+            <p class="p-what">My studio practice, covering brand systems, web design, and content for clients, plus the in-house product work behind Razzi and Project Archive. Where design strategy meets shipped output.</p>
+            <p class="p-role"><span>Role</span>Founder &amp; lead · brand · design · product</p>
+            <a class="p-link" href="https://studiostills.io" target="_blank" rel="noopener">studiostills.io <span class="arr">→</span></a>
+          </div>
+          <div class="p-shot">
+            <img src="images/studio-stills.png" alt="Studio Stills website homepage" />
+          </div>
+        </div>
+
+        <div class="clients reveal">
+          <p class="clients-label">Selected client work</p>
+          <ul class="client-list">
+            <li>
+              <span class="c-name">Systems Automated</span>
+              <span class="c-what">Brand identity, web, and marketing collateral for a material-handling systems firm.</span>
+            </li>
+            <li>
+              <span class="c-name">Quartel &amp; Associates</span>
+              <span class="c-what">Visual system, site design, and presentation collateral for a consulting practice.</span>
+            </li>
+            <li>
+              <span class="c-name">Naumann/Hobbs</span>
+              <span class="c-what">Brand, content, and web work for a material-handling and equipment company.</span>
+            </li>
+            <li>
+              <span class="c-name">DCPerform</span>
+              <span class="c-what">Identity, web design, and content across digital and marketing channels.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>
+      <nav class="foot-links reveal">
+        <a href="mailto:alyssa@studiostills.io">Email</a>
+        <a href="https://www.linkedin.com/in/alyssastills/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://studiostills.io" target="_blank" rel="noopener">Studio Stills</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Enable scroll animations only if JS runs; otherwise content stays visible.
+    document.documentElement.classList.add('js-anim');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  </script>
+
+</body>
+</html>
