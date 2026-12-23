@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Lab Tracker</title>
+<style>
+  :root{
+    --ink:#2B2B2B; --muted:#8a8590; --line:#e6e6e6; --bg:#F6F6F6; --card:#fff;
+    --violet:#71638A; --violet-dk:#3D3351; --lav:#efe8f4; --lav2:#d6c6e3;
+    --pending:#c98a1a; --pending-bg:#fdf3e1; --received:#3b78b5; --received-bg:#e6f0fa;
+    --cleared:#3c8a5a; --cleared-bg:#e5f4ea;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{display:flex;align-items:center;gap:12px;padding:14px 22px;background:linear-gradient(90deg,var(--violet-dk),var(--violet));color:#fff;flex-wrap:wrap}
+  header h1{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 auto 0 0}
+  .month{font-size:22px;font-weight:300;min-width:200px;text-align:center;background:transparent!important;border:1px solid transparent!important;color:#fff;padding:2px 10px}
+  .month:hover{border-color:rgba(255,255,255,.35)!important}
+  .mwrap{position:relative}
+  .mpop{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px;width:260px;z-index:10}
+  .mpop.show{display:block}
+  .yrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:600}
+  .yrow button{background:var(--lav)!important;color:var(--violet-dk)!important;border:none!important;width:30px;height:30px}
+  .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .mgrid button{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;padding:7px 0;font-size:13px}
+  .mgrid button:hover{border-color:var(--violet)!important}
+  .mgrid button.cur{background:var(--violet)!important;color:#fff!important}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid transparent}
+  header button{background:rgba(255,255,255,.14);color:#fff;padding:7px 12px;border-color:rgba(255,255,255,.25)}
+  header button:hover{background:rgba(255,255,255,.26)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:8px 22px 0;flex-wrap:wrap}
+  .topbar .tip{margin-left:auto;font-size:12px;color:var(--muted)}
+  .scroller{flex:1;overflow-y:auto;padding:0 22px 40px;scroll-snap-type:y proximity}
+  .dow{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 6px;margin-bottom:0!important}
+  .msec{scroll-snap-align:start;scroll-margin-top:34px;padding-top:6px;margin-bottom:22px}
+  .mtitle{font-size:20px;font-weight:300;margin:6px 2px 10px;color:var(--violet-dk)}
+  .mtitle b{font-weight:600}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+  .dow div{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-left:6px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:118px;padding:7px 8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:box-shadow .15s,border-color .15s;overflow:hidden}
+  .cell:hover{border-color:var(--lav2);box-shadow:0 2px 10px rgba(61,51,81,.08)}
+  .cell.other{background:transparent;border-style:dashed;opacity:.45}
+  .cell.weekend{background:#fbfbfc}
+  .num{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .cell.today .num span:first-child{background:var(--violet);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+  .note{font-size:12px;color:#555;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .chip{font-size:12px;border-radius:6px;padding:3px 6px;background:var(--lav);border-left:3px solid var(--violet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip.pending{border-left-color:var(--pending)} .chip.received{border-left-color:var(--received)} .chip.cleared{border-left-color:var(--cleared)}
+  .chip .lab{display:block;white-space:pre-wrap;color:#555;font-size:11.5px;margin-top:2px}
+  .chip[draggable],.note[draggable]{cursor:grab}
+  .chip.dragging,.note.dragging{opacity:.4}
+  .cell.droptarget{border-color:var(--violet);box-shadow:0 0 0 3px var(--lav2);background:var(--lav)}
+  .vtoggle{display:flex;background:rgba(255,255,255,.12);border-radius:9px;padding:2px;margin-right:6px}
+  header .vtoggle button{background:transparent;border:none;padding:6px 12px}
+  header .vtoggle button.on{background:#fff;color:var(--violet-dk)}
+  .cks{display:flex;gap:3px;margin-top:3px}
+  .ck{font-size:10.5px;font-weight:700;border-radius:4px;padding:0 4px;line-height:16px;background:#e9e7ec;color:#9a95a0;cursor:pointer;user-select:none}
+  .ck.on{background:var(--cleared);color:#fff}
+  .ck.proc{background:var(--pending);color:#fff}
+  .ck:hover{outline:1px solid var(--violet)}
+  .chip.cleared{border-left-color:var(--cleared)} .chip.pending{border-left-color:var(--pending)}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .checks button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:#fff;color:var(--ink);text-align:left}
+  .checks button small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .checks button.proc{border-color:var(--pending);background:var(--pending-bg)} .checks button.proc small{color:#8a5d0f}
+  .checks button.on{border-color:var(--cleared);background:var(--cleared-bg)} .checks button.on small{color:#245c3a}
+  .checks input{width:16px;height:16px;margin:0;accent-color:var(--cleared)}
+  .feed{flex:1;overflow-y:auto;padding:0 22px 40px}
+  .fbar{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:12px 0;z-index:2;flex-wrap:wrap}
+  .fbar select{width:auto}
+  .fbar input{max-width:320px}
+  .fsum{margin-left:auto;font-size:13px;color:var(--muted)}
+  .fdate{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-dk);font-weight:700;margin:18px 0 8px;display:flex;gap:10px;align-items:baseline}
+  .fdate small{letter-spacing:0;text-transform:none;font-weight:400;color:var(--muted)}
+  .fnote{font-size:13px;color:#555;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;white-space:pre-wrap;cursor:pointer}
+  .fcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:10px;padding:10px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(160px,1fr) auto;gap:6px 16px;align-items:center;cursor:pointer}
+  .fcard.cleared{border-left-color:var(--cleared)} .fcard.pending{border-left-color:var(--pending)}
+  .fcard:hover{box-shadow:0 2px 10px rgba(61,51,81,.08)}
+  .fcard .who{font-size:15px}
+  .fcard .who span{color:var(--muted);font-size:13px}
+  .fcard .fcks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .fcard .fck{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:3px 10px 3px 8px;background:#fff;cursor:pointer;user-select:none;white-space:nowrap}
+  .fcard .fck::before{content:"";display:inline-block;width:11px;height:11px;border:1.5px solid #b9b4bf;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .fcard .fck.on{background:var(--cleared-bg);border-color:var(--cleared);color:#245c3a}
+  .fcard .fck.proc{background:var(--pending-bg);border-color:var(--pending);color:#8a5d0f}
+  .fcard .fck.proc::before{content:"\2026";background:var(--pending);border-color:var(--pending);color:#fff;font-size:10px;line-height:8px;text-align:center;font-weight:700}
+  .fcard .fck.on::before{content:"\2713";background:var(--cleared);border-color:var(--cleared);color:#fff;font-size:10px;line-height:11px;text-align:center;font-weight:700}
+  .fcard .fl{grid-column:1/-1;font-size:13px;color:#555;white-space:pre-wrap}
+  .fempty{color:var(--muted);text-align:center;padding:60px 0}
+  .expand{font-size:12px;font-weight:600;color:var(--violet-dk);background:var(--lav);border:1px solid var(--lav2);padding:3px 7px;align-self:flex-start}
+  .expand:hover{background:var(--lav2)}
+  .cell.open{min-height:118px;overflow:visible}
+  .count{font-size:10.5px;font-weight:600;color:#fff;background:var(--violet);border-radius:10px;padding:1px 7px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+  /* drawer */
+  .scrim{position:fixed;inset:0;background:rgba(43,43,43,.35);display:none}
+  .scrim.show{display:block}
+  .scrim{z-index:15} .drawer{z-index:16}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .dhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+  .dhead h2{font-size:19px;font-weight:400;margin:0 auto 0 0}
+  .dbody{padding:16px 20px;overflow:auto;flex:1}
+  label.cap{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+  textarea,input,select{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);background:#fff}
+  textarea{resize:vertical;min-height:64px}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px var(--lav)}
+  .surg{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;background:#fcfbfd}
+  .row{display:flex;gap:8px;margin-bottom:8px}
+  .row > *{flex:1}
+  .btn{background:var(--violet);color:#fff;padding:8px 14px}
+  .btn:hover{background:var(--violet-dk)}
+  .ghost{background:transparent;border-color:var(--line);color:var(--ink);padding:6px 10px}
+  .ghost:hover{border-color:var(--violet)}
+  .del{background:transparent;color:#a33;font-size:12px;padding:4px 0;border:none}
+  .close{background:transparent;border:none;font-size:24px;line-height:1;color:var(--muted);padding:0 4px}
+  .saved{font-size:12px;color:var(--cleared);margin-left:10px;opacity:0;transition:opacity .3s}
+  .saved.show{opacity:1}
+  .hint{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .dropzone{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(61,51,81,.82);color:#fff;text-align:center;font-size:24px;font-weight:300;pointer-events:none}
+  .dropzone.show{display:flex}
+  .dropzone>div{border:3px dashed rgba(255,255,255,.7);border-radius:22px;padding:60px 80px;animation:pulse 1.4s ease-in-out infinite}
+  .dropzone small{display:block;font-size:14px;opacity:.8;margin-top:10px}
+  .dz-icon{font-size:52px;line-height:1;margin-bottom:10px}
+  @keyframes pulse{50%{border-color:#fff;transform:scale(1.02)}}
+  /* import */
+  .imodal{position:fixed;inset:0;background:rgba(43,43,43,.45);display:none;align-items:center;justify-content:center;z-index:20}
+  .imodal.show{display:flex}
+  .ibox{background:#fff;border-radius:14px;width:min(760px,94vw);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .ihead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+  .ihead h2{font-size:19px;font-weight:400;margin:0 auto 0 0}
+  .ibody{padding:14px 22px;overflow:auto;flex:1}
+  .ifoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+  .ifoot .sum{margin-right:auto;font-size:13px;color:var(--muted)}
+  .isheet{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+  .isheet.off{opacity:.45}
+  .isheet .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
+  .isheet .ctl select{width:auto;padding:5px 8px;font-size:13px}
+  .isheet .ctl b{margin-right:auto;font-size:14px}
+  .ilist{font-size:12.5px;max-height:180px;overflow:auto;background:#fcfbfd;border-radius:8px;padding:6px 10px}
+  .ilist div{padding:3px 0;border-bottom:1px solid #f0edf3;white-space:pre-wrap}
+  .ilist div span{display:inline-block;min-width:92px;font-weight:600;color:var(--violet-dk)}
+  .drop{border:2px dashed var(--lav2);border-radius:12px;padding:34px;text-align:center;color:var(--muted);cursor:pointer}
+  .drop:hover,.drop.over{border-color:var(--violet);background:var(--lav)}
+  @media (max-width:700px){
+    header{padding:10px 14px;gap:8px}
+    header h1{font-size:13px;width:100%}
+    .vtoggle,.calnav,#autoBtn,#undoBtn{display:none!important}
+    .feed{padding:0 12px 30px}
+    .fbar input{max-width:none;flex:1}
+    .fcard{grid-template-columns:1fr}
+    .fcard .fcks{justify-content:flex-start}
+    .fcard .fck{font-size:14px;padding:6px 12px 6px 10px}
+    .drawer{width:100%}
+  }
+  @media print{header button,.legend,.hint{display:none}.cell{break-inside:avoid}}
+</style>
+<style id="polish-dec22">html{scroll-behavior:smooth}::selection{background:#e8c4c4}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}.card,.reel-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}.card img,.reel-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}@media(hover:hover){.card:hover,.reel-card:hover{transform:translateY(-4px)}.card:hover img,.reel-card:hover img{transform:scale(1.03)}}.p-link .arr{display:inline-block;transition:transform .3s ease}@media(hover:hover){.p-link:hover .arr{transform:translateX(4px)}}a:focus-visible,button:focus-visible{outline:2px solid var(--rose-deep,#a85757);outline-offset:3px;border-radius:4px}.proof-strip{padding:clamp(48px,8vh,80px) 0}.proof-video{width:100%;max-width:880px;border-radius:18px;margin:24px 0;display:block}@media(max-width:640px){.proof-video{border-radius:12px}.link-row{gap:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.reel-card,.card img,.reel-card img,.p-link .arr{transition:none}.card:hover,.reel-card:hover{transform:none}.card:hover img,.reel-card:hover img{transform:none}}</style><script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("video[autoplay]").forEach(v=>{v.removeAttribute("autoplay");v.pause()})}</script></head>
+<body>
+<header>
+  <h1>Patient Lab Tracker</h1>
+  <div class="vtoggle"><button id="vCal" class="on">Calendar</button><button id="vFeed">Feed</button></div>
+  <span class="calnav" style="display:contents">
+  <button id="prev" title="Previous month">&#8249;</button>
+  <div class="mwrap"><button class="month" id="monthLabel" title="Jump to a month"></button>
+    <div class="mpop" id="mpop"><div class="yrow"><button id="yPrev">&#8249;</button><span id="yLabel"></span><button id="yNext">&#8250;</button></div><div class="mgrid" id="mgrid"></div></div></div>
+  <button id="next" title="Next month">&#8250;</button>
+  <button id="today">Today</button>
+  </span>
+  <button id="undoBtn" title="Take back the last Excel import" style="display:none">Undo import</button>
+  <button id="autoBtn" title="Keep a backup file updated automatically">Auto-backup: Off</button>
+</header>
+
+<div class="topbar">
+  <div class="legend">
+    <span><i style="background:var(--cleared)"></i>All 4 done</span>
+    <span><i style="background:var(--pending)"></i>Some still processing or missing</span>
+    <span><i style="background:var(--violet)"></i>Nothing started</span>
+    <span>L = Labs, E = EKG, M = Mammo, C = Med clearance. Click once for processing, twice for done.</span>
+  </div>
+  <span class="tip">Scroll to move between months. Drag a patient to another day to move them. Drag an Excel calendar onto this page to bring it in.</span>
+</div>
+<div class="scroller" id="scroller">
+  <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+  <div id="months"></div>
+</div>
+<div class="feed" id="feed" style="display:none">
+  <div class="fbar">
+    <select id="fFilter"><option value="up">Upcoming</option><option value="miss">Upcoming, not all done</option><option value="past">Past</option><option value="all">Everything</option></select>
+    <input id="fSearch" placeholder="Search patient, procedure, or notes">
+    <span class="fsum" id="fSum"></span>
+  </div>
+  <div id="flist"></div>
+</div>
+<div class="dropzone" id="dropzone"><div><div class="dz-icon">&#8681;</div>Drop the Excel calendar to bring it in<small>You'll see every note and its date before anything is added.</small></div></div>
+
+<div class="imodal" id="imodal"><div class="ibox">
+  <div class="ihead"><h2>Import from Excel</h2><button class="close" id="iClose" title="Close">&times;</button></div>
+  <div class="ibody" id="ibody"></div>
+  <div class="ifoot"><span class="sum" id="iSum"></span><button class="ghost" id="iCancel">Cancel</button><button class="btn" id="iGo">Add to calendar</button></div>
+</div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><h2 id="dTitle"></h2><span class="saved" id="saved">Saved</span><button class="close" id="closeBtn" title="Close">&times;</button></div>
+  <div class="dbody">
+    <label class="cap">Notes for this day</label>
+    <textarea id="dayNote" placeholder="Anything for this day..."></textarea>
+    <div id="surgList"></div>
+    <button class="btn" id="addSurg" style="margin-top:14px">+ Add surgery</button>
+    <p class="hint">Everything saves automatically to this computer only. Turn on Auto-backup (top right) once and a backup file stays updated with every change. Use initials or chart numbers rather than full names.</p>
+  </div>
+</aside>
+
+<script>
+const KEY='labsCalendar.v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');   // { "2026-12-10": {note:"", surgeries:[{id,patient,procedure,status,labs}]} }
+let view=new Date(); view.setDate(1);
+let openDay=null; const expanded=new Set();
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHECKS=[['labs','Labs','L'],['ekg','EKG','E'],['mammo','Mammo','M'],['clearance','Med clearance','C']];
+function checksOf(x){ if(!x.checks){ const st=x.status||''; x.checks={labs:st==='received'||st==='cleared',ekg:st==='cleared',mammo:st==='cleared',clearance:st==='cleared'}; delete x.status; } return x.checks; }
+function stateOf(x){ const c=checksOf(x), done=CHECKS.filter(([k])=>c[k]===true).length, any=CHECKS.some(([k])=>c[k]); return done===CHECKS.length?'cleared':any?'pending':''; }
+const ST={ cls:v=>v===true?'on':v==='processing'?'proc':'', word:v=>v===true?'Done':v==='processing'?'Processing':'Not started',
+  next:v=>v===true?false:v==='processing'?true:'processing' };   // click: not started -> processing -> done -> not started
+// upgrade notes saved before the checkboxes existed
+for(const k in data) (data[k].surgeries||[]).forEach(checksOf);
+
+function save(){
+  // drop empty days
+  for(const k in data){const d=data[k]; if(!d.note && !(d.surgeries||[]).length) delete data[k];}
+  localStorage.setItem(KEY,JSON.stringify(data));
+  queueBackup();
+  const s=$('saved'); s.classList.add('show'); clearTimeout(save.t); save.t=setTimeout(()=>s.classList.remove('show'),900);
+}
+function day(k){return data[k]||(data[k]={note:'',surgeries:[]});}
+
+const MLABEL=d=>d.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+let winStart=null; const WIN=18;           // months shown before/after the anchor
+function cellFor(d,inMonth,todayK){
+  const k=keyOf(d), info=data[k]||{note:'',surgeries:[]}, s=info.surgeries||[];
+  const c=document.createElement('div');
+  c.className='cell'+(inMonth?'':' other')+(k===todayK?' today':'')+([0,6].includes(d.getDay())?' weekend':'');
+  if(!inMonth){ c.innerHTML=`<div class="num"><span>${d.getDate()}</span></div>`; return c; }
+  let html=`<div class="num"><span>${d.getDate()}</span>${s.length?`<span class="count">${s.length} ${s.length>1?'surgeries':'surgery'}</span>`:''}</div>`;
+  if(info.note) html+=`<div class="note" draggable="true" title="Drag to move to another day">${esc(info.note)}</div>`;
+  const isOpen=expanded.has(k);
+  s.forEach((x,i)=>{const c=checksOf(x); html+=`<div class="chip ${stateOf(x)}" data-i="${i}" draggable="true" title="Drag to move to another day"><b>${esc(x.patient)||'Patient'}</b>${x.procedure?' · '+esc(x.procedure):''}<div class="cks">${CHECKS.map(([k,l,a])=>`<span class="ck ${ST.cls(c[k])}" data-c="${k}" title="${l}: ${ST.word(c[k])} (click to change)">${a}</span>`).join('')}</div>${isOpen||s.length===1?(x.labs?`<span class="lab">${esc(x.labs)}</span>`:''):''}</div>`;});
+  if(s.length>1) html+=`<button class="expand">${isOpen?'Collapse ▴':'Expand '+s.length+' ▾'}</button>`;
+  c.innerHTML=html; c.dataset.k=k;
+  if(isOpen) c.classList.add('open');
+  return c;
+}
+let mode=localStorage.getItem(KEY+'.view')||'cal';
+function render(keepScroll=true){ if(mode==='feed') renderFeed(); else renderCal(keepScroll); }
+function renderCal(keepScroll=true){
+  const sc=$('scroller'), box=$('months');
+  // remember which month is at the top so the view doesn't jump
+  const anchor=keepScroll?topSection():null, off=anchor?anchor.getBoundingClientRect().top:0, aKey=anchor&&anchor.dataset.m;
+  if(!winStart){ winStart=new Date(view.getFullYear(),view.getMonth()-WIN,1); }
+  box.innerHTML='';
+  const todayK=keyOf(new Date());
+  for(let mi=0;mi<WIN*2+1;mi++){
+    const first=new Date(winStart.getFullYear(),winStart.getMonth()+mi,1);
+    const sec=document.createElement('section'); sec.className='msec'; sec.dataset.m=`${first.getFullYear()}-${first.getMonth()}`;
+    sec.innerHTML=`<h3 class="mtitle"><b>${first.toLocaleDateString(undefined,{month:'long'})}</b> ${first.getFullYear()}</h3>`;
+    const g=document.createElement('div'); g.className='grid';
+    const start=new Date(first); start.setDate(1-first.getDay());
+    for(let i=0;i<42;i++){
+      const d=new Date(start); d.setDate(start.getDate()+i);
+      if(i>=35 && d.getMonth()!==first.getMonth()) break;
+      g.appendChild(cellFor(d,d.getMonth()===first.getMonth(),todayK));
+    }
+    sec.appendChild(g); box.appendChild(sec);
+  }
+  if(aKey){ const again=box.querySelector(`[data-m="${aKey}"]`); if(again){ sc.scrollTop+=again.getBoundingClientRect().top-off; } }
+  updateLabel();
+}
+function topSection(){
+  const top=$('scroller').getBoundingClientRect().top+60; let cur=null;
+  for(const sec of document.querySelectorAll('.msec')){ if(sec.getBoundingClientRect().top<=top) cur=sec; else break; }
+  return cur||document.querySelector('.msec');
+}
+let navLock=0;
+function updateLabel(){
+  if(Date.now()<navLock) return;
+  if(!$('scroller').offsetParent) return;   // calendar hidden (feed view)          // a button jump is still scrolling; keep showing where it's going
+  const sec=topSection(); if(!sec) return;
+  const [y,m]=sec.dataset.m.split('-').map(Number); view=new Date(y,m,1);
+  $('monthLabel').textContent=MLABEL(view);
+}
+function goTo(y,m,smooth=true){
+  const want=new Date(y,m,1);
+  const lo=new Date(winStart.getFullYear(),winStart.getMonth()+2,1), hi=new Date(winStart.getFullYear(),winStart.getMonth()+WIN*2-2,1);
+  if(want<lo||want>hi){ winStart=new Date(y,m-WIN,1); renderCal(false); smooth=false; }
+  const sec=document.querySelector(`.msec[data-m="${y}-${m}"]`);
+  if(sec){ if(smooth) navLock=Date.now()+1500; sec.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'}); }
+  view=want; $('monthLabel').textContent=MLABEL(want);
+}
+// clicks on any day (one listener for all months)
+$('months').addEventListener('click',e=>{
+  const c=e.target.closest('.cell'); if(!c||!c.dataset.k) return;
+  const k=c.dataset.k;
+  const ck=e.target.closest('.ck'); if(ck){ const x=day(k).surgeries[+ck.closest('.chip').dataset.i]; checksOf(x)[ck.dataset.c]=ST.next(x.checks[ck.dataset.c]); save(); render(); return; }
+  if(e.target.closest('.expand')){ expanded.has(k)?expanded.delete(k):expanded.add(k); render(); return; }
+  const chip=e.target.closest('.chip'); openDrawer(k, chip?+chip.dataset.i:null);
+});
+// scrolling: update the month label, and quietly add more months near the ends
+let scrollTick=false;
+$('scroller').addEventListener('scrollend',()=>{ navLock=0; updateLabel(); });
+$('scroller').addEventListener('scroll',()=>{ if(scrollTick) return; scrollTick=true; requestAnimationFrame(()=>{
+  scrollTick=false; updateLabel();
+  const sc=$('scroller');
+  if(sc.scrollTop<400){ winStart=new Date(winStart.getFullYear(),winStart.getMonth()-12,1); render(); }
+  else if(sc.scrollHeight-sc.scrollTop-sc.clientHeight<400){ winStart=new Date(winStart.getFullYear(),winStart.getMonth()+12,1); render(); }
+});});
+
+function openDrawer(k, focusIdx){
+  openDay=k; const info=day(k);
+  const [y,m,dd]=k.split('-').map(Number);
+  $('dTitle').textContent=new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('dayNote').value=info.note||'';
+  drawSurgs();
+  $('drawer').classList.add('show'); $('scrim').classList.add('show');
+  setTimeout(()=>{
+    const t=focusIdx!=null? document.querySelector(`.surg[data-i="${focusIdx}"] textarea`) : $('dayNote');
+    t&&t.focus(); if(focusIdx!=null&&t) t.scrollIntoView({block:'center'});
+  },180);
+}
+function closeDrawer(){$('drawer').classList.remove('show');$('scrim').classList.remove('show');save();openDay=null;render();}
+
+function drawSurgs(){
+  const list=$('surgList'), s=day(openDay).surgeries; list.innerHTML='';
+  s.forEach((x,i)=>{
+    const el=document.createElement('div'); el.className='surg'; el.dataset.i=i;
+    el.innerHTML=`<label class="cap">Surgery ${i+1}</label>
+      <div class="row"><input data-f="patient" placeholder="Patient (initials or chart #)" value="${esc(x.patient)}">
+      <input data-f="procedure" placeholder="Procedure" value="${esc(x.procedure)}"></div>
+      <div class="checks">${CHECKS.map(([k,l])=>`<button type="button" class="${ST.cls(checksOf(x)[k])}" data-c="${k}">${l}<small>${ST.word(x.checks[k])}</small></button>`).join('')}</div>
+      <textarea data-f="labs" placeholder="Lab notes: what's ordered, received, still needed...">${esc(x.labs)}</textarea>
+      <button class="del">Remove this surgery</button>`;
+    el.querySelectorAll('[data-f]').forEach(inp=>inp.addEventListener('input',()=>{x[inp.dataset.f]=inp.value;save();render();}));
+    el.querySelectorAll('[data-c]').forEach(bt=>bt.addEventListener('click',()=>{ const v=ST.next(x.checks[bt.dataset.c]); x.checks[bt.dataset.c]=v;
+      bt.className=ST.cls(v); bt.querySelector('small').textContent=ST.word(v); save(); render(); }));
+    const del=el.querySelector('.del');
+    del.onclick=()=>{
+      if((x.patient||x.labs) && !del.dataset.armed){ del.dataset.armed='1'; del.textContent='Click again to remove'; del.style.fontWeight='600';
+        setTimeout(()=>{ if(del.isConnected){delete del.dataset.armed; del.textContent='Remove this surgery'; del.style.fontWeight='';} },4000); return; }
+      s.splice(i,1); save(); drawSurgs(); render();
+    };
+    list.appendChild(el);
+  });
+}
+
+$('dayNote').addEventListener('input',e=>{day(openDay).note=e.target.value;save();render();});
+$('addSurg').onclick=()=>{const s=day(openDay).surgeries;s.push({patient:'',procedure:'',checks:{labs:false,ekg:false,mammo:false,clearance:false},labs:''});save();drawSurgs();render();
+  const last=document.querySelector('.surg:last-child input'); last&&last.focus();};
+$('closeBtn').onclick=closeDrawer; $('scrim').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openDay)closeDrawer();});
+$('prev').onclick=()=>goTo(view.getFullYear(),view.getMonth()-1+(view.getMonth()===0?0:0));
+$('next').onclick=()=>goTo(view.getFullYear(),view.getMonth()+1);
+$('today').onclick=()=>{const t=new Date();goTo(t.getFullYear(),t.getMonth());};
+
+
+
+/* ---------- Excel import (runs entirely on this computer) ---------- */
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const WEEKDAY=/^(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?$/i;
+async function unzip(buf){
+  const dv=new DataView(buf), u8=new Uint8Array(buf), out={}, dec=new TextDecoder();
+  let e=buf.byteLength-22; while(e>=0 && dv.getUint32(e,true)!==0x06054b50) e--;
+  if(e<0) throw new Error('notzip');
+  let n=dv.getUint16(e+10,true), off=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){
+    const method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true), nl=dv.getUint16(off+28,true),
+          xl=dv.getUint16(off+30,true), cl=dv.getUint16(off+32,true), lho=dv.getUint32(off+42,true);
+    const name=dec.decode(u8.subarray(off+46,off+46+nl));
+    const start=lho+30+dv.getUint16(lho+26,true)+dv.getUint16(lho+28,true);
+    out[name]={method,raw:u8.subarray(start,start+csize)};
+    off+=46+nl+xl+cl;
+  }
+  return async name=>{ const f=out[name]; if(!f) return null;
+    if(f.method===0) return dec.decode(f.raw);
+    const st=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(st).text(); };
+}
+const xml=t=>new DOMParser().parseFromString(t,'application/xml');
+const tags=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
+function colNum(ref){let c=0;for(const ch of ref.replace(/\d+/g,''))c=c*26+ch.charCodeAt(0)-64;return c;}
+async function readXlsx(buf){
+  const get=await unzip(buf);
+  const ssT=await get('xl/sharedStrings.xml');
+  const ss=ssT?tags(xml(ssT),'si').map(si=>tags(si,'t').map(t=>t.textContent).join('')):[];
+  const wb=xml(await get('xl/workbook.xml')), rels=xml(await get('xl/_rels/workbook.xml.rels'));
+  const relMap={}; tags(rels,'Relationship').forEach(r=>relMap[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const sheets=[];
+  for(const sh of tags(wb,'sheet')){
+    const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    let tgt=relMap[rid]||''; tgt=tgt.startsWith('/')?tgt.slice(1):'xl/'+tgt.replace(/^\.\//,'');
+    const t=await get(tgt); if(!t) continue;
+    const cells={};
+    tags(xml(t),'c').forEach(c=>{
+      const ref=c.getAttribute('r'); if(!ref) return;
+      const type=c.getAttribute('t'), v=tags(c,'v')[0];
+      let val=null;
+      if(type==='s') val=v?ss[+v.textContent]:null;
+      else if(type==='inlineStr') val=tags(c,'t').map(x=>x.textContent).join('');
+      else if(type==='str') val=v?v.textContent:null;
+      else if(type==='b'||type==='e') val=null;
+      else if(v) val=+v.textContent;
+      if(val===null||val==='') return;
+      cells[ref.replace(/[A-Z]+/g,'')+','+colNum(ref)]=val;
+    });
+    sheets.push({name:sh.getAttribute('name'),cells});
+  }
+  return sheets;
+}
+function parseSheet(sh){
+  const cells=Object.entries(sh.cells).map(([k,v])=>{const[r,c]=k.split(',').map(Number);return{r,c,v};});
+  // guess month & year from the tab name or title text
+  let month=-1, year=null;
+  const texts=[sh.name,...cells.filter(x=>typeof x.v==='string').slice(0,40).map(x=>x.v)];
+  for(const t of texts){ const lo=String(t).toLowerCase();
+    if(month<0){ const m=MONTHS.findIndex(mn=>lo.includes(mn)||new RegExp('\\b'+mn.slice(0,3)+'\\b').test(lo)); if(m>=0) month=m; }
+    if(!year){ const y=lo.match(/\b(20\d\d)\b/); if(y) year=+y[1]; }
+  }
+  if(!year){ const big=cells.find(x=>typeof x.v==='number'&&x.v>40000&&x.v<60000); if(big) year=new Date(Date.UTC(1899,11,30)+big.v*864e5).getUTCFullYear(); }
+  // day-number cells
+  const dayOf=v=>{ if(typeof v==='number'){ if(Number.isInteger(v)&&v>=1&&v<=31) return v;
+                     if(v>40000&&v<60000) return new Date(Date.UTC(1899,11,30)+Math.floor(v)*864e5).getUTCDate(); return 0; }
+                   const m=String(v).trim().match(/^(\d{1,2})(?:\s*\n|$)/); return m&&+m[1]>=1&&+m[1]<=31?+m[1]:0; };
+  const byRow={}; cells.forEach(x=>{const d=dayOf(x.v); if(d){(byRow[x.r]=byRow[x.r]||[]).push({...x,d});}});
+  const weekRows=Object.keys(byRow).map(Number).filter(r=>byRow[r].length>=3).sort((a,b)=>a-b);
+  const entries=[]; let seenOne=false;
+  weekRows.forEach((r,wi)=>{
+    const labels=byRow[r].sort((a,b)=>a.c-b.c), nextR=weekRows[wi+1]||r+12;
+    labels.forEach((L,li)=>{
+      const cEnd=(labels[li+1]?labels[li+1].c:L.c+2)-1;
+      const notes=cells.filter(x=>x.r>=r&&x.r<nextR&&x.c>=L.c&&x.c<=cEnd&&!(x.r===L.r&&x.c===L.c)
+        &&typeof x.v==='string'&&x.v.trim()&&!WEEKDAY.test(x.v.trim())).sort((a,b)=>a.r-b.r||a.c-b.c).map(x=>x.v.trim());
+      // days before the 1st in the first week belong to the previous month; small days at the end to the next
+      let off=0;
+      if(L.d===1) seenOne=true;
+      if(!seenOne && L.d>7) off=-1; else if(seenOne && wi>=3 && L.d<=14 && labels.some(o=>o.d>20 && o.c<L.c)) off=1;
+      if(wi>=4 && L.d<=14 && !labels.some(o=>o.d>20)) off=1;
+      if(typeof L.v==='string'){ const rest=L.v.trim().replace(/^\d{1,2}\s*\n/,'').trim(); if(rest&&!/^\d{1,2}$/.test(rest)) notes.unshift(rest); }
+      if(notes.length) entries.push({d:L.d,off,notes,text:notes.join('\n')});
+    });
+  });
+  return {name:sh.name,month,year:year||new Date().getFullYear(),shift:0,on:entries.length>0,entries};
+}
+let impSheets=[];
+function entryKey(sh,e){ const d=new Date(sh.year,sh.month+e.off,e.d+sh.shift); return keyOf(d); }
+function drawImport(){
+  const body=$('ibody'); body.innerHTML='';
+  if(!impSheets.length){ body.innerHTML='<div class="drop">Drag the Excel calendar (.xlsx) onto this window.<br><small>The file stays on this computer.</small></div>';
+    $('iSum').textContent=''; $('iGo').style.display='none'; return; }
+  $('iGo').style.display='';
+  const p=document.createElement('p'); p.className='hint'; p.style.marginTop='0';
+  p.textContent='Check where each note will land. If the dates are off, fix them all at once with the bar below, or fine-tune a single month. Nothing is added until you click "Add to calendar," and you can undo it afterward.';
+  body.appendChild(p);
+  const shiftOpts=sel=>[-28,-21,-14,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,14,21,28].map(n=>`<option value="${n}" ${n===sel?'selected':''}>${n===0?'No change':(Math.abs(n)>=7&&n%7===0?(Math.abs(n)/7)+' week'+(Math.abs(n)>7?'s':''):Math.abs(n)+' day'+(Math.abs(n)>1?'s':''))+(n>0?' later':n<0?' earlier':'')}</option>`).join('');
+  window.__shiftOpts=shiftOpts;
+  const allYear=impSheets.every(x=>x.year===impSheets[0].year)?impSheets[0].year:null;
+  const allShift=impSheets.every(x=>x.shift===impSheets[0].shift)?impSheets[0].shift:null;
+  const yrsAll=[]; for(let y=new Date().getFullYear()-5;y<=new Date().getFullYear()+2;y++) yrsAll.push(y);
+  const bulk=document.createElement('div'); bulk.className='isheet'; bulk.style.background='var(--lav)'; bulk.style.borderColor='var(--lav2)';
+  bulk.innerHTML=`<div class="ctl" style="margin:0"><b>Fix all months at once</b>
+    <span>Year</span><select id="bulkYear">${allYear===null?'<option value="">Mixed</option>':''}${yrsAll.map(y=>`<option ${y===allYear?'selected':''}>${y}</option>`).join('')}</select>
+    <span>Move every note</span><select id="bulkShift">${allShift===null?'<option value="">Mixed</option>':''}${shiftOpts(allShift)}</select></div>`;
+  body.appendChild(bulk);
+  bulk.querySelector('#bulkYear').onchange=e=>{ if(e.target.value){ impSheets.forEach(x=>x.year=+e.target.value); drawImport(); } };
+  bulk.querySelector('#bulkShift').onchange=e=>{ if(e.target.value!==''){ impSheets.forEach(x=>x.shift=+e.target.value); drawImport(); } };
+  let total=0;
+  impSheets.forEach((sh,si)=>{
+    const box=document.createElement('div'); box.className='isheet'+(sh.on?'':' off');
+    const yrs=[]; for(let y=Math.min(sh.year,new Date().getFullYear()-5);y<=Math.max(sh.year,new Date().getFullYear()+2);y++) yrs.push(y);
+    box.innerHTML=`<div class="ctl"><b>Tab: ${esc(sh.name)}</b>
+      <label><input type="checkbox" ${sh.on?'checked':''} data-f="on" style="width:auto"> Include</label>
+      <select data-f="month">${sh.month<0?'<option value="-1">Pick month</option>':''}${MONTHS.map((m,i)=>`<option value="${i}" ${i===sh.month?'selected':''}>${m[0].toUpperCase()+m.slice(1)}</option>`).join('')}</select>
+      <select data-f="year">${yrs.map(y=>`<option ${y===sh.year?'selected':''}>${y}</option>`).join('')}</select>
+      <select data-f="shift" title="Slide this month's notes earlier or later">${window.__shiftOpts(sh.shift)}</select></div>
+      <div class="ilist">${sh.entries.length?sh.entries.map(e=>{ if(sh.month<0) return `<div><span>?</span>${esc(e.text)}</div>`;
+          const [y,m,d]=entryKey(sh,e).split('-').map(Number);
+          return `<div><span>${new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span>${e.notes.map(esc).join('<br>')}</div>`;}).join(''):'<div>No notes found on this tab.</div>'}</div>`;
+    box.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f; sh[f]=f==='on'?el.checked:+el.value; drawImport();});
+    body.appendChild(box);
+    if(sh.on&&sh.month>=0) total+=sh.entries.reduce((n,e)=>n+e.notes.length,0);
+  });
+  const needMonth=impSheets.some(s=>s.on&&s.month<0&&s.entries.length);
+  $('iSum').textContent=needMonth?'Pick a month for each included tab':`${total} notes ready to add`;
+  $('iGo').disabled=needMonth||!total;
+}
+async function handleFile(f){
+  if(!f) return;
+  if(!/\.xls[xm]$/i.test(f.name)){ impSheets=[]; drawImport(); $('iSum').textContent='Please use an .xlsx file. In Excel: File, Save As, Excel Workbook (.xlsx).'; return; }
+  try{ impSheets=(await readXlsx(await f.arrayBuffer())).map(parseSheet).filter(s=>s.entries.length||s.month>=0); }
+  catch(e){ impSheets=[]; drawImport(); $('iSum').textContent='Could not read that file. Try File, Save As, Excel Workbook (.xlsx) and import the copy.'; return; }
+  if(!impSheets.length){ drawImport(); $('iSum').textContent='No calendar notes found in that file.'; return; }
+  drawImport();
+}
+function openImport(){ impSheets=[]; drawImport(); $('imodal').classList.add('show'); }
+function closeImport(){ $('imodal').classList.remove('show'); }
+$('undoBtn').onclick=()=>{ const snap=localStorage.getItem(KEY+'.undo'); if(!snap) return;
+  if($('undoBtn').dataset.armed!=='1'){ $('undoBtn').dataset.armed='1'; $('undoBtn').textContent='Click again to undo'; setTimeout(()=>{ $('undoBtn').dataset.armed=''; $('undoBtn').textContent='Undo import'; },4000); return; }
+  data=JSON.parse(snap); localStorage.removeItem(KEY+'.undo'); $('undoBtn').style.display='none'; $('undoBtn').dataset.armed=''; $('undoBtn').textContent='Undo import';
+  save(); render(); $('monthLabel').textContent='Import undone'; setTimeout(updateLabel,2500); };
+if(localStorage.getItem(KEY+'.undo')) $('undoBtn').style.display='';
+$('iClose').onclick=closeImport; $('iCancel').onclick=closeImport;
+$('iGo').onclick=()=>{
+  let added=0, firstK=null;
+  const snapshot=JSON.stringify(data);
+  impSheets.filter(s=>s.on&&s.month>=0).forEach(sh=>sh.entries.forEach(e=>{
+    const k=entryKey(sh,e);
+    e.notes.forEach(n=>{
+      const lines=n.split('\n'), patient=lines[0].slice(0,60), labs=(lines[0].length>60?lines[0].slice(60)+'\n':'')+lines.slice(1).join('\n');
+      // already imported anywhere (even if she has since moved it)? skip
+      if(Object.values(data).some(d=>(d.surgeries||[]).some(x=>x.src===n))) return;
+      day(k).surgeries.push({patient,procedure:'',checks:{labs:false,ekg:false,mammo:false,clearance:false},labs:labs.trim(),src:n}); added++; if(!firstK||k<firstK) firstK=k;
+    });
+  }));
+  if(added){ localStorage.setItem(KEY+'.undo',snapshot); $('undoBtn').style.display=''; }
+  save(); closeImport();
+  render();
+  if(firstK){ const [y,m]=firstK.split('-').map(Number); goTo(y,m-1,false); }
+  $('monthLabel').textContent=added?`Added ${added} notes`:'Nothing new to add'; setTimeout(updateLabel,2500);
+};
+// dropping an Excel file anywhere on the calendar opens the import
+let dragDepth=0;
+const hasFiles=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+document.addEventListener('dragenter',e=>{ if(!hasFiles(e)) return; e.preventDefault(); dragDepth++; $('dropzone').classList.add('show'); });
+document.addEventListener('dragover',e=>{ e.preventDefault(); if(hasFiles(e)){ e.dataTransfer.dropEffect='copy'; $('dropzone').classList.add('show'); } });
+document.addEventListener('dragleave',e=>{ if(!hasFiles(e)) return; dragDepth=Math.max(0,dragDepth-1); if(!dragDepth) $('dropzone').classList.remove('show'); });
+document.addEventListener('drop',e=>{ e.preventDefault(); if(!hasFiles(e)) return; dragDepth=0; $('dropzone').classList.remove('show');
+  const f=e.dataTransfer&&e.dataTransfer.files[0]; if(!f) return;
+  if(!$('imodal').classList.contains('show')) openImport(); handleFile(f); });
+
+
+/* ---------- drag a patient (or a day's note) to another day ---------- */
+let moving=null;
+$('months').addEventListener('dragstart',e=>{
+  const item=e.target.closest('.chip,.note'), cell=e.target.closest('.cell'); if(!item||!cell) return;
+  moving={from:cell.dataset.k, i:item.classList.contains('chip')?+item.dataset.i:null};
+  e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain','labs-move');
+  setTimeout(()=>item.classList.add('dragging'),0);
+});
+$('months').addEventListener('dragend',()=>{ moving=null; document.querySelectorAll('.dragging,.droptarget').forEach(x=>x.classList.remove('dragging','droptarget')); });
+$('months').addEventListener('dragover',e=>{
+  if(!moving) return; const cell=e.target.closest('.cell'); if(!cell||!cell.dataset.k) return;
+  e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect='move';
+  document.querySelectorAll('.droptarget').forEach(x=>x!==cell&&x.classList.remove('droptarget')); cell.classList.add('droptarget');
+});
+$('months').addEventListener('drop',e=>{
+  if(!moving) return; e.preventDefault(); e.stopPropagation();
+  const cell=e.target.closest('.cell'), to=cell&&cell.dataset.k, mv=moving; moving=null;
+  if(!to||to===mv.from){ render(); return; }
+  const src=day(mv.from), dst=day(to);
+  if(mv.i===null){ dst.note=dst.note?dst.note+'\n'+src.note:src.note; src.note=''; }
+  else { dst.surgeries.push(src.surgeries.splice(mv.i,1)[0]); }
+  save(); render();
+  const [y,m,d]=to.split('-').map(Number);
+  $('monthLabel').textContent='Moved to '+new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'}); setTimeout(updateLabel,2000);
+});
+// while dragging near the top or bottom edge, scroll to other months
+$('scroller').addEventListener('dragover',e=>{ if(!moving) return; const r=$('scroller').getBoundingClientRect();
+  if(e.clientY<r.top+70) $('scroller').scrollTop-=18; else if(e.clientY>r.bottom-70) $('scroller').scrollTop+=18; });
+
+
+/* ---------- feed view ---------- */
+function renderFeed(){
+  const f=$('fFilter').value, q=$('fSearch').value.trim().toLowerCase(), todayK=keyOf(new Date());
+  let keys=Object.keys(data).sort();
+  if(f==='up'||f==='miss') keys=keys.filter(k=>k>=todayK);
+  if(f==='past') keys=keys.filter(k=>k<todayK).reverse();
+  const list=$('flist'); list.innerHTML=''; let nS=0, nMiss=0;
+  for(const k of keys){
+    const d=data[k], [y,m,dd]=k.split('-').map(Number), dt=new Date(y,m-1,dd);
+    let items=(d.surgeries||[]).map((x,i)=>({x,i}));
+    if(f==='miss') items=items.filter(({x})=>stateOf(x)!=='cleared');
+    if(q) items=items.filter(({x})=>[x.patient,x.procedure,x.labs].join(' ').toLowerCase().includes(q));
+    const showNote=d.note&&f!=='miss'&&(!q||d.note.toLowerCase().includes(q));
+    if(!items.length&&!showNote) continue;
+    const diff=Math.round((dt-new Date(new Date().toDateString()))/864e5);
+    const rel=diff===0?'Today':diff===1?'Tomorrow':diff===-1?'Yesterday':diff>0?`in ${diff} days`:`${-diff} days ago`;
+    const h=document.createElement('div'); h.className='fdate';
+    h.innerHTML=`${dt.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<small>${rel}</small>`;
+    list.appendChild(h);
+    if(showNote){ const n=document.createElement('div'); n.className='fnote'; n.textContent=d.note; n.onclick=()=>openDrawer(k,null); list.appendChild(n); }
+    items.forEach(({x,i})=>{
+      const c=checksOf(x); nS++; if(stateOf(x)!=='cleared') nMiss++;
+      const card=document.createElement('div'); card.className='fcard '+stateOf(x);
+      card.innerHTML=`<div class="who"><b>${esc(x.patient)||'Patient'}</b> ${x.procedure?`<span>· ${esc(x.procedure)}</span>`:''}</div>
+        <div class="fcks">${CHECKS.map(([ck,l])=>`<span class="fck ${ST.cls(c[ck])}" data-c="${ck}" title="${ST.word(c[ck])} (click to change)">${l}</span>`).join('')}</div>
+        ${x.labs?`<div class="fl">${esc(x.labs)}</div>`:''}`;
+      card.onclick=e=>{ const t=e.target.closest('.fck');
+        if(t){ c[t.dataset.c]=ST.next(c[t.dataset.c]); save(); renderFeed(); return; }
+        openDrawer(k,i); };
+      list.appendChild(card);
+    });
+  }
+  if(!list.children.length) list.innerHTML=`<div class="fempty">${q?'No matches.':f==='miss'?'Everyone upcoming has all 4 done.':'Nothing here yet.'}</div>`;
+  $('fSum').textContent=`${nS} ${nS===1?'surgery':'surgeries'}${f!=='past'?` · ${nMiss} not done yet`:''}`;
+}
+$('fFilter').onchange=renderFeed; $('fSearch').oninput=renderFeed;
+function setMode(m){ mode=m; if(!matchMedia('(max-width:700px)').matches) localStorage.setItem(KEY+'.view',m);
+  $('vCal').classList.toggle('on',m==='cal'); $('vFeed').classList.toggle('on',m==='feed');
+  $('feed').style.display=m==='feed'?'':'none'; $('scroller').style.display=m==='cal'?'':'none';
+  document.querySelector('.calnav').style.display=m==='cal'?'contents':'none';
+  document.querySelector('.topbar').style.display=m==='cal'?'':'none';
+  if(m==='feed') renderFeed(); else { const t=new Date(view||new Date()); navLock=Date.now()+300; renderCal(false); goTo(t.getFullYear(),t.getMonth(),false); navLock=0; updateLabel(); } }
+$('vCal').onclick=()=>setMode('cal'); $('vFeed').onclick=()=>setMode('feed');
+
+/* ---------- month / year picker ---------- */
+let pickYear;
+function drawPicker(){ $('yLabel').textContent=pickYear; const g=$('mgrid'); g.innerHTML='';
+  for(let m=0;m<12;m++){ const b=document.createElement('button');
+    b.textContent=new Date(2000,m,1).toLocaleDateString(undefined,{month:'short'});
+    if(m===view.getMonth()&&pickYear===view.getFullYear()) b.className='cur';
+    b.onclick=e=>{e.stopPropagation(); $('mpop').classList.remove('show'); goTo(pickYear,m);};
+    g.appendChild(b);} }
+$('monthLabel').onclick=e=>{e.stopPropagation(); const p=$('mpop'); if(p.classList.toggle('show')){pickYear=view.getFullYear();drawPicker();}};
+$('yPrev').onclick=e=>{e.stopPropagation();pickYear--;drawPicker();};
+$('yNext').onclick=e=>{e.stopPropagation();pickYear++;drawPicker();};
+$('mpop').onclick=e=>e.stopPropagation();
+document.addEventListener('click',()=>$('mpop').classList.remove('show'));
+
+/* ---------- automatic backup to a file (Chrome / Edge) ---------- */
+let fileHandle=null, backupOK=false, backupTimer=null;
+const idb=(mode,fn)=>new Promise((res,rej)=>{const r=indexedDB.open('labsCalendarFS',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('h');
+  r.onsuccess=()=>{try{const tx=r.result.transaction('h',mode);const q=fn(tx.objectStore('h'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error);}catch(e){rej(e);}};
+  r.onerror=()=>rej(r.error);});
+function setAuto(state){const b=$('autoBtn');
+  b.textContent={off:'Auto-backup: Off',on:'Auto-backup: On ✓',resume:'Click to resume auto-backup',err:'Auto-backup failed, click to fix'}[state];
+  b.style.background=state==='on'?'rgba(120,200,150,.35)':(state==='off'?'':'rgba(240,170,60,.55)');}
+function queueBackup(){ if(!backupOK) return; clearTimeout(backupTimer); backupTimer=setTimeout(writeBackup,800); }
+async function writeBackup(){
+  try{ const w=await fileHandle.createWritable(); await w.write(JSON.stringify({savedAt:new Date().toISOString(),data},null,1)); await w.close(); setAuto('on'); }
+  catch(e){ backupOK=false; setAuto('err'); }
+}
+async function readBackup(){ try{ const t=await (await fileHandle.getFile()).text(); if(!t.trim()) return null; const j=JSON.parse(t); return j.data||j; }catch{ return null; } }
+async function startBackup(){
+  backupOK=true;
+  // brand-new browser or cleared history: pull the notes back in from the backup file
+  if(!Object.keys(data).length){ const d=await readBackup(); if(d&&Object.keys(d).length){ data=d; localStorage.setItem(KEY,JSON.stringify(data)); render(); } }
+  await writeBackup();
+}
+$('autoBtn').onclick=async()=>{
+  if(!window.showSaveFilePicker){ $('autoBtn').textContent='Needs Chrome or Edge'; return; }
+  try{
+    if(fileHandle && await fileHandle.requestPermission({mode:'readwrite'})==='granted'){ await startBackup(); return; }
+    fileHandle=await window.showSaveFilePicker({suggestedName:'Labs-Calendar-AutoBackup.json',types:[{description:'Calendar backup',accept:{'application/json':['.json']}}]});
+    try{ await idb('readwrite',st=>st.put(fileHandle,'backup')); }catch{}
+    await startBackup();
+  }catch(e){ /* she cancelled */ }
+};
+(async()=>{ if(!window.showSaveFilePicker) return;
+  try{ fileHandle=await idb('readonly',st=>st.get('backup')); }catch{}
+  if(!fileHandle) return;
+  if(await fileHandle.queryPermission({mode:'readwrite'})==='granted') await startBackup(); else setAuto('resume');
+})();
+renderCal(false); { const t=new Date(); goTo(t.getFullYear(),t.getMonth(),false); }
+const phone=matchMedia('(max-width:700px)');
+if(mode==='feed'||phone.matches) setMode('feed');
+phone.addEventListener('change',e=>setMode(e.matches?'feed':(localStorage.getItem(KEY+'.view')||'cal')));
+</script>
+</body>
+</html>
