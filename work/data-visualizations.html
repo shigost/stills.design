@@ -8,7 +8,7 @@
 <meta name="description" content="Data Visualizations and Interactive Presentations case study by Alyssa Stills: Studio Stills client work, with a live chart and slide deck demo built from this portfolio's own project data." />
 <link rel="canonical" href="https://stills.design/work/data-visualizations" />
 <meta property="og:image" content="https://stills.design/images/data-visualizations.jpg" />
-<meta property="og:image:alt" content="Chart graphic for Studio Stills data visualizations and interactive presentations client work" />
+<meta property="og:image:alt" content="Interactive chart of this portfolio by project type, Studio Stills client work" />
 <meta property="og:url" content="https://stills.design/work/data-visualizations" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Data Visualizations and Interactive Presentations", "description": "Data Visualizations and Interactive Presentations case study by Alyssa Stills: Studio Stills client work, with a live chart and slide deck demo built from this portfolio's own project data.", "url": "https://stills.design/work/data-visualizations", "image": "https://stills.design/images/data-visualizations.jpg", "keywords": ["data visualization", "interactive presentations", "front end", "Studio Stills"], "inLanguage": "en", "author": {"@type": "Person", "name": "Alyssa Stills", "url": "https://stills.design/"}, "creator": {"@type": "Person", "name": "Alyssa Stills", "url": "https://stills.design/"}, "mainEntityOfPage": "https://stills.design/work/data-visualizations", "isPartOf": {"@type": "WebSite", "name": "Alyssa Stills", "url": "https://stills.design/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stills.design/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://stills.design/projects"}, {"@type": "ListItem", "position": 3, "name": "Data Visualizations and Interactive Presentations", "item": "https://stills.design/work/data-visualizations"}]}</script>
@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Data Visualizations and Interactive Presentations, Alyssa Stills" />
 <meta name="twitter:description" content="Data Visualizations and Interactive Presentations case study by Alyssa Stills: Studio Stills client work, with a live chart and slide deck demo built from this portfolio's own project data." />
 <meta name="twitter:image" content="https://stills.design/images/data-visualizations.jpg" />
-<meta name="twitter:image:alt" content="Chart graphic for Studio Stills data visualizations and interactive presentations client work" />
+<meta name="twitter:image:alt" content="Interactive chart of this portfolio by project type, Studio Stills client work" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a8625c'/><text x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23faf6f4' text-anchor='middle'>A</text></svg>" />
 <title>Data Visualizations and Interactive Presentations, Alyssa Stills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -538,21 +538,65 @@ html{scroll-behavior:auto}
 .card:hover,.reel-card:hover,.gallery figure:hover,.strip-card:hover,.project:hover .p-shot{transform:none}
 .card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img,.project:hover .p-shot img{transform:none}
 }
-</style></head>
+</style><style id="scrolly3d">
+.scrolly{display:grid;grid-template-columns:1fr;gap:8px}
+.scrolly-stage{position:sticky;top:18px;z-index:1;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fffdfb,var(--paper-2));box-shadow:0 24px 60px rgba(168,98,92,.16)}
+.scrolly-stage canvas{display:block;width:100%;height:min(62vh,540px)}
+.scrolly-cap{position:absolute;left:20px;bottom:16px;right:20px;display:flex;justify-content:space-between;gap:16px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-deep);font-weight:600}
+.scrolly-steps{position:relative;z-index:2}
+.scrolly-step{min-height:72vh;display:flex;align-items:center;padding:24px 0}
+.scrolly-card{background:rgba(255,253,251,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(168,98,92,.13);max-width:560px}
+.scrolly-card h3{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:10px 0 14px}
+.scrolly-card h3 em{font-style:italic;color:var(--rose-deep)}
+.scrolly-card p{color:var(--ink-soft);max-width:48ch}
+.scrolly-card .fact{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink)}
+@media(min-width:900px){.scrolly{grid-template-columns:1.15fr .85fr;gap:44px}.scrolly-stage{top:36px;height:min(78vh,640px)}.scrolly-stage canvas{height:100%}}
+@media(prefers-reduced-motion:reduce){.scrolly-step{min-height:auto}.scrolly-stage{position:relative}}
+</style><style id="simple-dec22">
+/* Simple: images fill their frames at natural aspect, no matting, no white bars, no crop */
+.aurora:before,.aurora:after{opacity:.22;animation:none}
+.gallery figure,.strip-card,.reel-card figure{padding:0;background:transparent;border:0;box-shadow:none}
+.gallery,.card-grid{align-items:start}
+.gallery figure{margin:0;overflow:visible}
+.gallery figure img,.gallery>img,.card .p-shot img,.project .p-shot img,.p-shot img,.client-thumb,.strip-card img,.about-photo img{padding:0!important;background:transparent!important;border:0;box-shadow:0 10px 28px rgba(122,63,58,.10);border-radius:14px;object-fit:cover}
+.gallery figure.contain img,.gallery figure.contain-dark img,.gallery figure.hero-logo img,.p-shot img.contain,.client-thumb.contain,.reel-card img.contain{padding:0!important;background:transparent!important;object-fit:cover}
+.p-shot{aspect-ratio:auto;background:transparent;border:0;overflow:visible;display:block}
+.card{box-shadow:none}
+.card:hover,.reel-card:hover,.gallery figure:hover{transform:none}
+.card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img{transform:none}
+.gallery figcaption,.strip-card figcaption{padding:8px 2px 0;font-size:.82rem;line-height:1.4;color:var(--ink-soft,#6b5a60)}
+.reel-track{align-items:flex-start}
+.reel-card{flex:0 0 auto}
+.reel-card figure{border-radius:16px!important;overflow:hidden}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-track{align-items:flex-start}
+.strip-card{flex:0 0 auto}
+.strip-card img{display:block}
+.proof-video,video{padding:0!important;background:transparent!important;border:0!important;border-radius:14px;box-shadow:0 10px 28px rgba(122,63,58,.10)}
+.about-photo img{max-width:300px}
+</style>
+</head>
 <body style="background:#faf6f4;color:#1a1418;">
 <header class="aurora"><div class="wrap"><p class="eyebrow reveal">Studio Stills · Client work · Engineering</p>
 <h1 class="reveal">Data Visualizations and Interactive Presentations</h1><p class="lede reveal">Studio Stills client work: data visualizations and interactive presentations.</p>
 <div class="link-row reveal"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></div></header>
 <main class="wrap">
-<section class="case-sec reveal"><div class="gallery wide solo"><figure class="natural"><img src="../images/data-visualizations.jpg" alt="Chart graphic for Studio Stills data visualizations and interactive presentations client work" loading="lazy" decoding="async" /><figcaption>Chart graphic for Studio Stills data visualizations and interactive presentations client work.</figcaption></figure></div></section>
-<section class="case-sec reveal"><p class="work-label">01 · Client work</p><h2 class="p-name">Data made readable.</h2><p class="p-what">Data visualizations and interactive presentations built as Studio Stills client work, alongside Project Archive.</p></section>
+<section class="case-sec" id="scrolly"><p class="work-label">01 · Clients</p><h2 class="p-name">Three clients, one visual system.</h2>
 
-<section class="case-sec reveal"><p class="work-label">02 · Live chart demo</p><h2 class="p-name">Try the chart, not a screenshot of one.</h2>
-<p class="p-what">This is a working bar chart built in vanilla JavaScript and SVG for this page. Switch datasets, hover or tab through the bars, and use the arrow keys to move between them.</p>
+<div class="scrolly">
+<div class="scrolly-stage" aria-hidden="true"><canvas id="dv3d"></canvas><div class="scrolly-cap"><span id="dv3d-name">DCPerform</span></div></div>
+<div class="scrolly-steps">
+<article class="scrolly-step" data-step="0"><div class="scrolly-card"><p class="added-note">DCPerform · Portfolio</p><h3>Four companies, <em>one view.</em></h3><p>Social promotion and systems work across DCPerform, Naumann Hobbs, Transwest, and Southwest Battery, presented so leadership could see the whole portfolio at once.</p><p class="fact">$1.6 million budget strategy co-led. Team capacity doubled. Quarterly systems workshops for leadership and private equity stakeholders.</p><a class="p-link" href="dcperform.html">Read the case <span class="arr">→</span></a></div></article>
+<article class="scrolly-step" data-step="1"><div class="scrolly-card"><p class="added-note">WEC · Presentation system</p><h3>A deck that <em>scales.</em></h3><p>An architected, scalable product presentation system for Warehouse Equipment Contractors, built as Studio Stills client work.</p><p class="fact">Campaign design carried through collateral, so every presentation opened in the same visual language.</p><a class="p-link" href="wec.html">Read the case <span class="arr">→</span></a></div></article>
+<article class="scrolly-step" data-step="2"><div class="scrolly-card"><p class="added-note">Systems Automated · Web</p><h3>Performance, <em>visible.</em></h3><p>Homepage hero rebuilt with web optimized video loops, identity carried across web and marketing.</p><p class="fact">PageSpeed performance score improved 62%. Custom NFC business cards with vCard integration for the sales team.</p><a class="p-link" href="systems-automated.html">Read the case <span class="arr">→</span></a></div></article>
+</div></div></section>
+
+<section class="case-sec reveal"><p class="work-label">02 · Chart</p><h2 class="p-name">Projects, charted.</h2>
+
 <div class="dv-demo">
-<p class="added-note">Demo data: this portfolio itself</p>
-<h3 id="dv-chart-title">Project cards by type</h3>
-<p class="dv-sub" id="dv-chart-sub">How the 40 project cards on the projects page are tagged by type. A card can carry more than one type tag.</p>
+
+<h3 id="dv-chart-title">Projects by type</h3>
+<p class="dv-sub" id="dv-chart-sub">40 projects, by type.</p>
 <div class="dv-toggle" role="group" aria-label="Choose a dataset">
 <button type="button" data-dataset="type" aria-pressed="true">By type</button>
 <button type="button" data-dataset="brand" aria-pressed="false">By brand</button>
@@ -562,10 +606,10 @@ html{scroll-behavior:auto}
 <svg id="dv-chart" role="group" aria-labelledby="dv-chart-title" aria-describedby="dv-chart-sub"></svg>
 <div class="dv-tooltip" id="dv-tooltip" aria-hidden="true"></div>
 </div>
-<p class="dv-readout" id="dv-readout">Hover, tap, or tab to a bar to read its value.</p>
-<p class="dv-source"><strong>Source and counting rule.</strong> Counts were taken from the 40 project cards on this portfolio's <a href="../projects.html">projects page</a>, using each card's own type, brand, and date tags. Cards can carry more than one type or brand tag, so those views total 106 type tags and 63 brand tags across 40 cards. Year counts add up to 40, one per card. This demo uses the portfolio's own data to prove the technique. It is not client data, and no client metrics are shown. The client work this page describes is Studio Stills work.</p>
+<p class="dv-readout" id="dv-readout">Select a bar.</p>
+<p class="dv-source">40 projects. Multi-tag projects count once per tag.</p>
 <details class="dv-table"><summary>Read the counts as tables</summary>
-<table><caption>Project cards by type tag (106 tags across 40 cards)</caption>
+<table><caption>Projects by type tag (106 tags across 40 cards)</caption>
 <tr><th scope="col">Type</th><th scope="col">Cards tagged</th></tr>
 <tr><td>Brand</td><td>26</td></tr><tr><td>Web</td><td>26</td></tr><tr><td>Engineering</td><td>20</td></tr><tr><td>Product</td><td>15</td></tr><tr><td>3D</td><td>8</td></tr><tr><td>Internal tools</td><td>6</td></tr><tr><td>AI systems</td><td>4</td></tr><tr><td>Merch</td><td>1</td></tr></table>
 <table><caption>Project cards by brand tag (63 tags across 40 cards)</caption>
@@ -576,11 +620,11 @@ html{scroll-behavior:auto}
 <tr><td>2017</td><td>1</td></tr><tr><td>2018</td><td>1</td></tr><tr><td>2019</td><td>0</td></tr><tr><td>2020</td><td>0</td></tr><tr><td>2021</td><td>0</td></tr><tr><td>2022</td><td>2</td></tr><tr><td>2023</td><td>3</td></tr><tr><td>2024</td><td>6</td></tr><tr><td>2025</td><td>7</td></tr><tr><td>2026</td><td>20</td></tr></table>
 </details>
 </div></section>
-<section class="case-sec reveal"><p class="work-label">03 · Interactive presentation demo</p><h2 class="p-name">A deck you can drive.</h2>
-<p class="p-what">The same approach, in presentation form: a small slide deck built for this page, summarizing how the work is done. Use the buttons, the dots, a swipe, or the left and right arrow keys while the deck is focused.</p>
+<section class="case-sec reveal"><p class="work-label">03 · Presentation</p><h2 class="p-name">A deck you can drive.</h2>
+
 <div class="dv-demo">
-<p class="added-note">Demo deck: approach, in five slides</p>
-<div class="dv-deck" id="dv-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Interactive presentation demo: how I approach data visualization">
+
+<div class="dv-deck" id="dv-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Interactive presentation: approach to data visualization">
 <div class="dv-progress" aria-hidden="true"><span id="dv-progress-bar"></span></div>
 <div class="dv-slides" id="dv-slides">
 <article class="dv-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
@@ -591,7 +635,7 @@ html{scroll-behavior:auto}
 <article class="dv-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
 <p class="dv-kicker">Step 02 · The source</p>
 <h4>Show where the numbers <em>came from</em>.</h4>
-<p>Source and counting rule sit on the page, next to the chart. In the demo above, that means the 40 project cards on the projects page, with multi-tag cards counted once per tag and said so plainly.</p>
+<p>Every number traces to its source.</p>
 </article>
 <article class="dv-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
 <p class="dv-kicker">Step 03 · The view</p>
@@ -601,12 +645,12 @@ html{scroll-behavior:auto}
 <article class="dv-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
 <p class="dv-kicker">Step 04 · The interaction</p>
 <h4>Hover, focus, tap, <em>keyboard</em>.</h4>
-<p>Every value in the chart above is reachable by mouse, touch, and keyboard, with a table version for anyone who prefers text. Motion is decoration, never a requirement, and it turns off with reduced-motion settings.</p>
+<p>Mouse, touch, keyboard, and tables.</p>
 </article>
 <article class="dv-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
 <p class="dv-kicker">Step 05 · The room</p>
 <h4>Built to be <em>presented</em>, not just viewed.</h4>
-<p>Decks like this one are made to be driven live: clear progress, predictable controls, and slides that hold up when someone asks a question mid-presentation. This demo uses portfolio data to prove the technique; the client work behind it is Studio Stills work.</p>
+<p>Clear progress, predictable controls, ready for questions mid-presentation.</p>
 </article>
 </div>
 <div class="dv-controls">
@@ -618,10 +662,10 @@ html{scroll-behavior:auto}
 <p class="dv-count" id="dv-count" aria-live="polite">Slide 1 of 5</p>
 </div>
 </div>
-<p class="dv-hint">Tip: click or tab into the deck, then use ← and → to move, Home and End to jump to the first or last slide.</p>
+
 </div></section>
 <section class="case-sec reveal"><p class="p-role"><span>Role and stack</span>Studio Stills · data visualization · interactive presentations · front end</p><div class="link-row"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></section>
-<section class="case-sec reveal"><p class="work-label">Resume detail</p><p class="p-what">Interactive presentations and data visualizations for decision makers as Studio Stills client work.</p></section>
+<section class="case-sec reveal"><p class="p-what">Interactive presentations and data visualizations for decision makers as Studio Stills client work.</p></section>
 </main>
 <footer><div class="wrap foot-grid"><p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>
 <nav class="foot-links reveal"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../about.html">About</a></nav></div></footer>
@@ -638,20 +682,20 @@ html{scroll-behavior:auto}
      more than one tag. Year counts total 40. */
   var DATASETS = {
     type: {
-      title: 'Project cards by type',
-      sub: 'How the 40 project cards on the projects page are tagged by type. A card can carry more than one type tag.',
+      title: 'Projects by type',
+      sub: '40 projects, by type.',
       unit: 'cards tagged',
       items: [['Brand', 26], ['Web', 26], ['Engineering', 20], ['Product', 15], ['3D', 8], ['Internal tools', 6], ['AI systems', 4], ['Merch', 1]]
     },
     brand: {
-      title: 'Project cards by brand',
-      sub: 'How the 40 project cards on the projects page are tagged by brand. A card can carry more than one brand tag.',
+      title: 'Projects by brand',
+      sub: '40 projects, by brand.',
       unit: 'cards tagged',
       items: [['Client work', 24], ['Studio Stills', 22], ['Recklyss', 17]]
     },
     year: {
-      title: 'Project cards by year',
-      sub: 'The 40 project cards on the projects page, by the year on each card. One count per card.',
+      title: 'Projects by year',
+      sub: '40 projects, by year.',
       unit: 'cards',
       items: [['2017', 1], ['2018', 1], ['2019', 0], ['2020', 0], ['2021', 0], ['2022', 2], ['2023', 3], ['2024', 6], ['2025', 7], ['2026', 20]]
     }
@@ -791,7 +835,7 @@ html{scroll-behavior:auto}
     toggleBtns.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-dataset') === key ? 'true' : 'false');
     });
-    readout.textContent = 'Hover, tap, or tab to a bar to read its value.';
+    readout.textContent = 'Select a bar.';
     render(animate);
   }
 
@@ -873,4 +917,79 @@ html{scroll-behavior:auto}
   show(0);
 })();
 </script>
-</body></html>
+<script id="scrolly3d-js">
+(function(){'use strict';
+var cv=document.getElementById('dv3d');if(!cv)return;
+var ctx=cv.getContext('2d');var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nameEl=document.getElementById('dv3d-name');
+var names=['DCPerform','WEC','Systems Automated'];
+var srcs=['../images/dcperform.jpg','../images/wec.jpg','../images/systems-automated.jpg'];
+var imgs=srcs.map(function(s){var i=new Image();i.src=s;return i});
+var steps=[].slice.call(document.querySelectorAll('.scrolly-step'));
+var target=0,cur=0,visible=false,raf=null,W=0,H=0;
+function resize(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function quad(p){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(var i=1;i<4;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath()}
+function textured(img,p,alpha){
+ // slice texture mapping across a projected quad: real photo, material light
+ var N=36;ctx.save();ctx.globalAlpha=alpha;
+ for(var i=0;i<N;i++){var t0=i/N,t1=(i+1)/N;
+  var top0=[p[0][0]+(p[1][0]-p[0][0])*t0,p[0][1]+(p[1][1]-p[0][1])*t0];
+  var top1=[p[0][0]+(p[1][0]-p[0][0])*t1,p[0][1]+(p[1][1]-p[0][1])*t1];
+  var bot0=[p[3][0]+(p[2][0]-p[3][0])*t0,p[3][1]+(p[2][1]-p[3][1])*t0];
+  ctx.save();quad([top0,top1,[bot0[0]+(top1[0]-top0[0]),bot0[1]+(top1[1]-top0[1])],bot0]);ctx.clip();
+  var sw=img.naturalWidth/N,sx=sw*i;
+  var dx=top0[0],dy=top0[1],dw=Math.max(2,Math.hypot(top1[0]-top0[0],top1[1]-top0[1])+1),dh=Math.hypot(bot0[0]-top0[0],bot0[1]-top0[1]);
+  ctx.translate(dx,dy);ctx.rotate(Math.atan2(top1[1]-top0[1],top1[0]-top0[0]));
+  if(img.complete&&img.naturalWidth)ctx.drawImage(img,sx,0,sw,img.naturalHeight,0,0,dw,dh);
+  ctx.restore();
+ }
+ // sheen + edge
+ quad(p);var g=ctx.createLinearGradient(p[0][0],p[0][1],p[2][0],p[2][1]);
+ g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(26,20,24,.20)');
+ ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,253,251,.85)';ctx.lineWidth=1.4;ctx.stroke();ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ var bg=ctx.createRadialGradient(W*.72,H*.18,40,W*.72,H*.18,W*.85);
+ bg.addColorStop(0,'rgba(243,227,223,.95)');bg.addColorStop(1,'rgba(250,246,244,0)');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ var t=ease(Math.max(0,Math.min(2,cur)));
+ var base=Math.floor(t),frac=t-base;if(base>=2){base=1;frac=1}
+ var cx=W/2,cy=H/2,pw=Math.min(W*.62,460),ph=pw*.72;
+ // floor shadow
+ ctx.save();ctx.fillStyle='rgba(168,98,92,.20)';ctx.beginPath();ctx.ellipse(cx,cy+ph*.62,pw*.52,26,0,0,7);ctx.filter='blur(14px)';ctx.fill();ctx.restore();
+ function panel(rot,scale,off,alpha,img){
+  var c=Math.cos(rot),s=Math.sin(rot),w=pw*scale,h=ph*scale,depth=s*w*.22;
+  var p=[[cx+off-w/2*c,cy-h/2+depth*.35],[cx+off+w/2*c,cy-h/2-depth*.35],[cx+off+w/2*c,cy+h/2+depth*.35],[cx+off-w/2*c,cy+h/2-depth*.35]];
+  // extruded edge, material thickness
+  ctx.save();ctx.globalAlpha=alpha*.55;quad([p[1],[p[1][0]+14,p[1][1]+10],[p[2][0]+14,p[2][1]+10],p[2]]);ctx.fillStyle='#a8625c';ctx.fill();ctx.restore();
+  textured(img,p,alpha);
+ }
+ // side panels (neighbours) then hero morph
+ panel(-.62,.62,-pw*.58,.42,imgs[Math.max(0,base- (frac<.5?1:0))===base?Math.max(0,base-1):base]);
+ panel(.62,.62,pw*.58,.42,imgs[Math.min(2,base+1+(frac>.5?1:0))]);
+ var rot=-.55+frac*1.1;
+ if(frac<.5)panel(rot,1-Math.sin(frac*Math.PI)*.06,0,1,imgs[base]);
+ else panel(rot,1-Math.sin(frac*Math.PI)*.06,0,1,imgs[Math.min(2,base+1)]);
+ // fine orbit ring
+ ctx.save();ctx.strokeStyle='rgba(168,98,92,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,pw*.72,ph*.78,-.18,0,7);ctx.stroke();ctx.restore();
+ var idx=Math.round(t);if(nameEl)nameEl.textContent=names[idx];
+}
+function loop(){cur+=(target-cur)*.07;draw();if(Math.abs(target-cur)>.001&&visible)raf=requestAnimationFrame(loop);else raf=null}
+function kick(){if(reduce){cur=target;draw();return}if(!raf&&visible)raf=requestAnimationFrame(loop)}
+function onScroll(){
+ var mid=innerHeight*.55,best=0,bd=1e9;
+ steps.forEach(function(st,i){var r=st.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});
+ // continuous progress between steps
+ var r0=steps[best].getBoundingClientRect();
+ target=best; 
+ if(best<2){var r1=steps[best+1].getBoundingClientRect();var span=(r1.top-r0.top)||1;var f=Math.max(0,Math.min(1,(mid-r0.top)/span));if(f>.55)target=best+(f-.55)/.45}
+ kick();
+}
+imgs.forEach(function(i){i.onload=draw});
+new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible){resize();onScroll()}},{threshold:.05}).observe(cv);
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);
+resize();onScroll();
+})();
+</script></body></html>

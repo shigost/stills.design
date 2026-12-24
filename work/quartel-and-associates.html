@@ -479,7 +479,30 @@ html{scroll-behavior:auto}
 .card:hover,.reel-card:hover,.gallery figure:hover,.strip-card:hover,.project:hover .p-shot{transform:none}
 .card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img,.project:hover .p-shot img{transform:none}
 }
-</style></head>
+</style><style id="simple-dec22">
+/* Simple: images fill their frames at natural aspect, no matting, no white bars, no crop */
+.aurora:before,.aurora:after{opacity:.22;animation:none}
+.gallery figure,.strip-card,.reel-card figure{padding:0;background:transparent;border:0;box-shadow:none}
+.gallery,.card-grid{align-items:start}
+.gallery figure{margin:0;overflow:visible}
+.gallery figure img,.gallery>img,.card .p-shot img,.project .p-shot img,.p-shot img,.client-thumb,.strip-card img,.about-photo img{padding:0!important;background:transparent!important;border:0;box-shadow:0 10px 28px rgba(122,63,58,.10);border-radius:14px;object-fit:cover}
+.gallery figure.contain img,.gallery figure.contain-dark img,.gallery figure.hero-logo img,.p-shot img.contain,.client-thumb.contain,.reel-card img.contain{padding:0!important;background:transparent!important;object-fit:cover}
+.p-shot{aspect-ratio:auto;background:transparent;border:0;overflow:visible;display:block}
+.card{box-shadow:none}
+.card:hover,.reel-card:hover,.gallery figure:hover{transform:none}
+.card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img{transform:none}
+.gallery figcaption,.strip-card figcaption{padding:8px 2px 0;font-size:.82rem;line-height:1.4;color:var(--ink-soft,#6b5a60)}
+.reel-track{align-items:flex-start}
+.reel-card{flex:0 0 auto}
+.reel-card figure{border-radius:16px!important;overflow:hidden}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-track{align-items:flex-start}
+.strip-card{flex:0 0 auto}
+.strip-card img{display:block}
+.proof-video,video{padding:0!important;background:transparent!important;border:0!important;border-radius:14px;box-shadow:0 10px 28px rgba(122,63,58,.10)}
+.about-photo img{max-width:300px}
+</style>
+</head>
 <body style="background:#faf6f4;color:#1a1418;">
 
 <header class="aurora"><div class="wrap"><p class="eyebrow reveal">Selected client work · Studio Stills</p>
@@ -489,12 +512,12 @@ html{scroll-behavior:auto}
 <main class="wrap">
 <section class="case-sec reveal"><p class="work-label">01 · Visual system</p><h2 class="p-name">A visual system for a consulting practice.</h2>
 <p class="p-what">The work started with a visual system for Quartel and Associates, giving the consulting practice a consistent identity to build on.</p>
-<div class="gallery wide"><figure class="contain"><img src="../images/quartel-brand-guide.jpg" alt="Quartel and Associates brand guide cover with the blue network mark and the words Brand Guide 2025" loading="lazy" decoding="async" /><figcaption>Brand guide cover. The network mark and blue palette set the system.</figcaption></figure><figure class="contain"><img src="../images/quartel.jpg" alt="Grid of nine Quartel and Associates blue brand pieces, including social graphics, data visuals, and collateral" loading="lazy" decoding="async" /><figcaption>The system at work across nine brand pieces.</figcaption></figure></div></section>
+<div class="gallery wide"><figure class="contain"><img src="../images/quartel-brand-guide.jpg" alt="Quartel and Associates brand guide cover with the blue network mark and the words Brand Guide 2025" loading="lazy" decoding="async" width="1200" height="630" style="aspect-ratio:1200/630;width:100%;height:auto;object-position:50% 50%" /><figcaption>Brand guide cover</figcaption></figure><figure class="contain"><img src="../images/quartel.jpg" alt="Grid of nine Quartel and Associates blue brand pieces, including social graphics, data visuals, and collateral" loading="lazy" decoding="async" width="1200" height="1200" style="aspect-ratio:1200/1200;width:100%;height:auto;object-position:50% 50%" /><figcaption>The system at work across nine brand pieces</figcaption></figure></div></section>
 <section class="case-sec reveal"><p class="work-label">02 · Site and presentation</p><h2 class="p-name">Site design and presentation collateral.</h2>
 <p class="p-what">That system carried into the site design and the presentation collateral, so client-facing materials spoke the same visual language.</p>
-<div class="gallery wide solo"><figure class="natural"><img src="../images/quartel-software.jpg" alt="Quartel and Associates software development services page design with a hand holding a phone showing a blue network graphic" loading="lazy" decoding="async" /><figcaption>Software development services page. The identity carried into the site design.</figcaption></figure></div></section>
+<div class="gallery wide solo"><figure class="natural"><img src="../images/quartel-software.jpg" alt="Quartel and Associates software development services page design with a hand holding a phone showing a blue network graphic" loading="lazy" decoding="async" width="1200" height="983" style="aspect-ratio:1200/983;width:100%;height:auto;object-position:50% 50%" /><figcaption>Software development services page</figcaption></figure></div></section>
 <section class="case-sec reveal"><p class="p-role"><span>Role</span>Studio Stills · visual system · site design · presentation collateral</p><div class="link-row"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a><a class="p-link" href="../index.html">Home <span class="arr">→</span></a></div></section>
-<section class="case-sec reveal"><p class="work-label">Resume detail</p><p class="p-what">Design Systems Engineer, Consultant, 2025 to Present. Designed and deployed a comprehensive design system with web based guidelines, and built a data driven content system prototyped in Figma for executive review.</p></section>
+<section class="case-sec reveal"><p class="p-what">Design Systems Engineer, Consultant, 2025 to Present. Designed and deployed a comprehensive design system with web based guidelines, and built a data driven content system prototyped in Figma for executive review.</p></section>
 </main>
 <footer><div class="wrap foot-grid"><p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>
 <nav class="foot-links reveal"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../about.html">About</a><a href="https://www.linkedin.com/in/alyssastills/" target="_blank" rel="noopener">LinkedIn</a><a href="https://studiostills.io" target="_blank" rel="noopener">Studio Stills</a></nav></div></footer>

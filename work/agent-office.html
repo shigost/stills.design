@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light only" />
 <meta name="theme-color" content="#faf6f4" />
-<meta name="description" content="A 3D office scene for her agent environment, built in Blender." />
+<meta name="description" content="A workspace where agent teams work." />
 <meta property="og:image" content="https://stills.design/images/agent-office.jpg" />
 <meta property="og:url" content="https://stills.design/work/agent-office" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Agent Office, Alyssa Stills", "description": "A 3D office scene for her agent environment, built in Blender.", "url": "https://stills.design/work/agent-office", "image": "https://stills.design/images/agent-office.jpg", "author": {"@type": "Person", "name": "Alyssa Stills", "url": "https://stills.design/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Agent Office, Alyssa Stills", "description": "A workspace where agent teams work.", "url": "https://stills.design/work/agent-office", "image": "https://stills.design/images/agent-office.jpg", "author": {"@type": "Person", "name": "Alyssa Stills", "url": "https://stills.design/"}}</script>
 <meta property="og:title" content="Agent Office, Alyssa Stills" />
-<meta property="og:description" content="A 3D office scene for her agent environment, built in Blender." />
+<meta property="og:description" content="A workspace where agent teams work." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a8625c'/><text x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23faf6f4' text-anchor='middle'>A</text></svg>" />
@@ -479,14 +479,37 @@ html{scroll-behavior:auto}
 .card:hover,.reel-card:hover,.gallery figure:hover,.strip-card:hover,.project:hover .p-shot{transform:none}
 .card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img,.project:hover .p-shot img{transform:none}
 }
-</style></head>
+</style><style id="simple-dec22">
+/* Simple: images fill their frames at natural aspect, no matting, no white bars, no crop */
+.aurora:before,.aurora:after{opacity:.22;animation:none}
+.gallery figure,.strip-card,.reel-card figure{padding:0;background:transparent;border:0;box-shadow:none}
+.gallery,.card-grid{align-items:start}
+.gallery figure{margin:0;overflow:visible}
+.gallery figure img,.gallery>img,.card .p-shot img,.project .p-shot img,.p-shot img,.client-thumb,.strip-card img,.about-photo img{padding:0!important;background:transparent!important;border:0;box-shadow:0 10px 28px rgba(122,63,58,.10);border-radius:14px;object-fit:cover}
+.gallery figure.contain img,.gallery figure.contain-dark img,.gallery figure.hero-logo img,.p-shot img.contain,.client-thumb.contain,.reel-card img.contain{padding:0!important;background:transparent!important;object-fit:cover}
+.p-shot{aspect-ratio:auto;background:transparent;border:0;overflow:visible;display:block}
+.card{box-shadow:none}
+.card:hover,.reel-card:hover,.gallery figure:hover{transform:none}
+.card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img{transform:none}
+.gallery figcaption,.strip-card figcaption{padding:8px 2px 0;font-size:.82rem;line-height:1.4;color:var(--ink-soft,#6b5a60)}
+.reel-track{align-items:flex-start}
+.reel-card{flex:0 0 auto}
+.reel-card figure{border-radius:16px!important;overflow:hidden}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-track{align-items:flex-start}
+.strip-card{flex:0 0 auto}
+.strip-card img{display:block}
+.proof-video,video{padding:0!important;background:transparent!important;border:0!important;border-radius:14px;box-shadow:0 10px 28px rgba(122,63,58,.10)}
+.about-photo img{max-width:300px}
+</style>
+</head>
 <body style="background:#faf6f4;color:#1a1418;">
 <header class="aurora"><div class="wrap"><p class="eyebrow reveal">Recklyss · 3D · AI systems</p>
-<h1 class="reveal">Agent Office</h1><p class="lede reveal">A 3D office scene for her agent environment, built in Blender.</p>
+<h1 class="reveal">Agent Office</h1><p class="lede reveal">A workspace where agent teams work.</p>
 <div class="link-row reveal"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></div></header>
 <main class="wrap">
-<section class="case-sec reveal"><div class="gallery wide solo"><figure class="natural"><img src="../images/agent-office.jpg" alt="Blender 3D scene screenshot for the Agent Office" loading="lazy" decoding="async" /><figcaption>Blender 3D scene screenshot for the Agent Office.</figcaption></figure></div></section>
-<section class="case-sec reveal"><p class="work-label">01 · Scene</p><h2 class="p-name">Agents with a place to work.</h2><p class="p-what">A 3D office build connected to her agent environment work, with a future plan for the galaxy game playable inside the built office scene.</p></section>
+<section class="case-sec reveal"><div class="gallery wide solo"><figure class="natural"><img src="../images/agent-office.jpg" alt="Agent Office interface with Astra, MP, Intake, and Briefs" loading="lazy" decoding="async" width="1600" height="1200" style="aspect-ratio:1600/1200;width:100%;height:auto;object-position:50% 50%" /><figcaption>Agent Office</figcaption></figure></div></section>
+<section class="case-sec reveal"><p class="work-label">01 · Scene</p><h2 class="p-name">Agents with a place to work.</h2><p class="p-what">A 3D office build connected to the agent environment, with a future plan for the galaxy game playable inside the built office scene.</p></section>
 <section class="case-sec reveal"><p class="p-role"><span>Role and stack</span>Blender · 3D scene design · agent environment</p><div class="link-row"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></section>
 </main>
 <footer><div class="wrap foot-grid"><p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>

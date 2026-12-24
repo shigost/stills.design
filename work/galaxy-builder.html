@@ -479,15 +479,105 @@ html{scroll-behavior:auto}
 .card:hover,.reel-card:hover,.gallery figure:hover,.strip-card:hover,.project:hover .p-shot{transform:none}
 .card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img,.project:hover .p-shot img{transform:none}
 }
-</style></head>
+</style><style id="simple-dec22">
+/* Simple: images fill their frames at natural aspect, no matting, no white bars, no crop */
+.aurora:before,.aurora:after{opacity:.22;animation:none}
+.gallery figure,.strip-card,.reel-card figure{padding:0;background:transparent;border:0;box-shadow:none}
+.gallery,.card-grid{align-items:start}
+.gallery figure{margin:0;overflow:visible}
+.gallery figure img,.gallery>img,.card .p-shot img,.project .p-shot img,.p-shot img,.client-thumb,.strip-card img,.about-photo img{padding:0!important;background:transparent!important;border:0;box-shadow:0 10px 28px rgba(122,63,58,.10);border-radius:14px;object-fit:cover}
+.gallery figure.contain img,.gallery figure.contain-dark img,.gallery figure.hero-logo img,.p-shot img.contain,.client-thumb.contain,.reel-card img.contain{padding:0!important;background:transparent!important;object-fit:cover}
+.p-shot{aspect-ratio:auto;background:transparent;border:0;overflow:visible;display:block}
+.card{box-shadow:none}
+.card:hover,.reel-card:hover,.gallery figure:hover{transform:none}
+.card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img{transform:none}
+.gallery figcaption,.strip-card figcaption{padding:8px 2px 0;font-size:.82rem;line-height:1.4;color:var(--ink-soft,#6b5a60)}
+.reel-track{align-items:flex-start}
+.reel-card{flex:0 0 auto}
+.reel-card figure{border-radius:16px!important;overflow:hidden}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-track{align-items:flex-start}
+.strip-card{flex:0 0 auto}
+.strip-card img{display:block}
+.proof-video,video{padding:0!important;background:transparent!important;border:0!important;border-radius:14px;box-shadow:0 10px 28px rgba(122,63,58,.10)}
+.about-photo img{max-width:300px}
+</style>
+</head>
 <body style="background:#faf6f4;color:#1a1418;">
 <header class="aurora"><div class="wrap"><p class="eyebrow reveal">Recklyss · 3D · Engineering</p>
 <h1 class="reveal">Galaxy Builder</h1><p class="lede reveal">A galaxy builder with a Blue Hollow nebula look and a Milky Way preset rebuilt from real maps.</p>
 <div class="link-row reveal"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></div></header>
 <main class="wrap">
-<section class="case-sec reveal"><div class="gallery wide solo"><figure class="natural"><img src="../images/galaxy-builder.jpg" alt="Galaxy Builder illustration with blue hollow center, copper arms, and dense star field" loading="lazy" decoding="async" /><figcaption>Galaxy Builder illustration with blue hollow center, copper arms, and dense star field.</figcaption></figure></div></section>
+<section class="case-sec reveal"><div class="gallery wide solo"><figure class="natural"><img src="../images/galaxy-builder.jpg" alt="Galaxy Builder illustration with blue hollow center, copper arms, and dense star field" loading="lazy" decoding="async" width="1600" height="1200" style="aspect-ratio:1600/1200;width:100%;height:auto;object-position:50% 50%" /><figcaption>Blue Hollow</figcaption></figure></div></section>
 <section class="case-sec reveal"><p class="work-label">01 · Build</p><h2 class="p-name">Nebula layers and real structure.</h2><p class="p-what">Pale blue hollow core, rust and copper ring walls, deep blue and teal shadows, dense sparkle field. The Milky Way preset has two main arms and a gold ring marking the Sun in the Orion Spur.</p></section>
 <section class="case-sec reveal"><p class="p-role"><span>Role and stack</span>Creative coding · 3D · shaders and particles · astrophysics visualization</p><div class="link-row"><a class="p-link" href="../projects.html"><span class="arr">←</span> All projects</a></div></section>
+
+<style id="enhance-dec22">
+.galaxy-demo{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(120% 140% at 50% 40%,#241a2e,#0d0a14 70%);box-shadow:0 24px 54px rgba(26,16,20,.30)}
+.galaxy-demo canvas{display:block;width:100%;height:min(58vh,480px);cursor:grab;touch-action:none}
+.galaxy-demo canvas:active{cursor:grabbing}
+.galaxy-bar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding:14px 18px;background:rgba(13,10,20,.72);color:#f3e9e4;font-size:.86rem}
+.galaxy-bar label{display:flex;gap:8px;align-items:center}
+.galaxy-bar input[type=range]{accent-color:#e8a2a2}
+.galaxy-bar .hint{opacity:.72}
+</style>
+<section class="case-sec reveal" id="galaxy-interactive"><h2 class="p-name">Drag the galaxy</h2>
+
+<div class="galaxy-demo"><canvas id="galaxy-canvas" tabindex="0" role="img" aria-label="Interactive spiral galaxy. Drag to orbit, or use arrow keys."></canvas>
+<div class="galaxy-bar"><label><input type="checkbox" id="galaxy-gravity" checked /> Gravity</label>
+<label>Time <input type="range" id="galaxy-time" min="0" max="100" value="35" aria-label="Galaxy rotation speed" /></label>
+<span class="hint">Drag to orbit</span></div></div></section>
+<script id="enhance-dec22-js">
+(function(){
+var cv=document.getElementById("galaxy-canvas");if(!cv)return;
+var ctx=cv.getContext("2d"),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var stars=[],N=900,i;
+for(i=0;i<N;i++){var arm=i%3,r=Math.pow(Math.random(),.62),a=arm*(Math.PI*2/3)+r*4.4+(Math.random()-.5)*(.55-r*.3);
+ stars.push({r:r,a:a,y:(Math.random()-.5)*.10*(1-r),s:.5+Math.random()*1.7,w:Math.random()});}
+var yaw=.6,pitch=.92,spin=0,drag=null,visible=false,raf=null;
+var grav=document.getElementById("galaxy-gravity"),time=document.getElementById("galaxy-time");
+function size(){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();
+ cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return r;}
+function draw(){
+ var r=cv.getBoundingClientRect(),cx=r.width/2,cy=r.height/2,R=Math.min(r.width,r.height)*.46;
+ ctx.clearRect(0,0,r.width,r.height);
+ var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.5);
+ g.addColorStop(0,"rgba(255,226,196,.55)");g.addColorStop(.35,"rgba(232,162,162,.16)");g.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.5,0,7);ctx.fill();
+ var pts=stars.map(function(s){
+  var ang=s.a+spin*(grav.checked?(1.15-s.r*.85):.55);
+  var x=Math.cos(ang)*s.r,z=Math.sin(ang)*s.r,y=s.y;
+  var x2=x*Math.cos(yaw)-z*Math.sin(yaw),z2=x*Math.sin(yaw)+z*Math.cos(yaw);
+  var y2=y*Math.cos(pitch)-z2*Math.sin(pitch),z3=y*Math.sin(pitch)+z2*Math.cos(pitch);
+  var sc=1/(1+z3*.55);
+  return {x:cx+x2*R*sc,y:cy+y2*R*sc,z:z3,s:s.s*sc,w:s.w,r:s.r};});
+ pts.sort(function(a,b){return b.z-a.z});
+ pts.forEach(function(p){var warm=p.w>.72;
+  ctx.fillStyle=warm?"rgba(255,214,178,"+(.95-p.r*.45)+")":(p.w>.4?"rgba(214,224,255,"+(.92-p.r*.45)+")":"rgba(244,196,205,"+(.92-p.r*.45)+")");
+  ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.4,p.s),0,7);ctx.fill();});
+ // tiny booth at the center: a warm lit block, the DJ at the heart of the system
+ ctx.fillStyle="rgba(255,240,220,.95)";ctx.fillRect(cx-9,cy-5,18,10);
+ ctx.fillStyle="rgba(168,87,87,.95)";ctx.fillRect(cx-9,cy-8,18,3);
+}
+function loop(){if(!visible)return;spin+=.0016*(time.value/35);draw();raf=requestAnimationFrame(loop)}
+function start(){size();draw();if(!reduced&&visible&&!raf)raf=requestAnimationFrame(loop)}
+cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",function(e){if(!drag)return;
+ yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(.25,Math.min(1.35,pitch+(e.clientY-drag.y)*.006));
+ drag={x:e.clientX,y:e.clientY};if(reduced)draw();});
+cv.addEventListener("pointerup",function(){drag=null});
+cv.addEventListener("keydown",function(e){
+ if(e.key==="ArrowLeft")yaw-=.12;else if(e.key==="ArrowRight")yaw+=.12;
+ else if(e.key==="ArrowUp")pitch=Math.max(.25,pitch-.08);
+ else if(e.key==="ArrowDown")pitch=Math.min(1.35,pitch+.08);else return;
+ e.preventDefault();draw();});
+grav.addEventListener("change",draw);time.addEventListener("input",function(){if(reduced)draw()});
+addEventListener("resize",start);
+if("IntersectionObserver" in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;
+ if(visible)start();else if(raf){cancelAnimationFrame(raf);raf=null}}).observe(cv);}
+else{visible=true;start();}
+})();
+</script>
 </main>
 <footer><div class="wrap foot-grid"><p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>
 <nav class="foot-links reveal"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../about.html">About</a></nav></div></footer>

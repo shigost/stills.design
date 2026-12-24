@@ -498,7 +498,30 @@ html{scroll-behavior:auto}
 .card:hover,.reel-card:hover,.gallery figure:hover,.strip-card:hover,.project:hover .p-shot{transform:none}
 .card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img,.project:hover .p-shot img{transform:none}
 }
-</style></head>
+</style><style id="simple-dec22">
+/* Simple: images fill their frames at natural aspect, no matting, no white bars, no crop */
+.aurora:before,.aurora:after{opacity:.22;animation:none}
+.gallery figure,.strip-card,.reel-card figure{padding:0;background:transparent;border:0;box-shadow:none}
+.gallery,.card-grid{align-items:start}
+.gallery figure{margin:0;overflow:visible}
+.gallery figure img,.gallery>img,.card .p-shot img,.project .p-shot img,.p-shot img,.client-thumb,.strip-card img,.about-photo img{padding:0!important;background:transparent!important;border:0;box-shadow:0 10px 28px rgba(122,63,58,.10);border-radius:14px;object-fit:cover}
+.gallery figure.contain img,.gallery figure.contain-dark img,.gallery figure.hero-logo img,.p-shot img.contain,.client-thumb.contain,.reel-card img.contain{padding:0!important;background:transparent!important;object-fit:cover}
+.p-shot{aspect-ratio:auto;background:transparent;border:0;overflow:visible;display:block}
+.card{box-shadow:none}
+.card:hover,.reel-card:hover,.gallery figure:hover{transform:none}
+.card:hover img,.reel-card:hover img,.gallery figure:hover img,.strip-card:hover img{transform:none}
+.gallery figcaption,.strip-card figcaption{padding:8px 2px 0;font-size:.82rem;line-height:1.4;color:var(--ink-soft,#6b5a60)}
+.reel-track{align-items:flex-start}
+.reel-card{flex:0 0 auto}
+.reel-card figure{border-radius:16px!important;overflow:hidden}
+.reel-card img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-track{align-items:flex-start}
+.strip-card{flex:0 0 auto}
+.strip-card img{display:block}
+.proof-video,video{padding:0!important;background:transparent!important;border:0!important;border-radius:14px;box-shadow:0 10px 28px rgba(122,63,58,.10)}
+.about-photo img{max-width:300px}
+</style>
+</head>
 <body style="background:#faf6f4;color:#1a1418;">
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -510,13 +533,13 @@ html{scroll-behavior:auto}
 <section class="stats reveal" aria-label="Project at a glance"><div class="stat"><b>25</b><span>10oz Yeti lowballs</span></div><div class="stat"><b>10</b><span>64oz Yeti jugs</span></div><div class="stat"><b>2</b><span>New merch directions</span></div></section>
 <section class="case-sec reveal" aria-labelledby="case-heading-1"><p class="work-label">01 · Sourcing</p><h2 class="p-name" id="case-heading-1">Find a maker who could actually print it.</h2>
 <p class="p-what">The previous maker could no longer produce the cups. The brief was strict: authentic Yeti only, full-color stripe wrap, glossy hard finish, no sticker, no laser etching. I sourced and vetted printers against that brief and landed on a full-wrap UV printer who could run both the lowball and the jug, with mockup approval before production.</p>
-<div class="gallery tall"><img src="../images/mi-cocina-lowball.jpg" alt="Finished Mi Cocina branded Yeti lowball cup with full-color stripe wrap" loading="lazy"  decoding="async" /><img src="../images/mi-cocina-jug.jpg" alt="Finished Mi Cocina branded Yeti jug with full-color stripe wrap" loading="lazy"  decoding="async" /></div></section>
+<div class="gallery tall"><img src="../images/mi-cocina-lowball.jpg" alt="Finished Mi Cocina branded Yeti lowball cup with full-color stripe wrap" loading="lazy"  decoding="async" width="967" height="1148" style="aspect-ratio:967/1148;width:100%;height:auto;object-position:50% 45%" /><img src="../images/mi-cocina-jug.jpg" alt="Finished Mi Cocina branded Yeti jug with full-color stripe wrap" loading="lazy"  decoding="async" width="900" height="2800" style="aspect-ratio:900/2800;width:auto;max-width:100%;height:min(720px,120vw);margin-inline:auto;display:block;object-position:50% 50%" /></div></section>
 <section class="case-sec reveal" aria-labelledby="case-heading-2"><p class="work-label">02 · Artwork</p><h2 class="p-name" id="case-heading-2">Recreated to printer templates.</h2>
 <p class="p-what">No print-ready files existed, so I recreated the stripe artwork from the brand palette and rebuilt it to printer-specific full-wrap templates for each size, settling logo placement around the embossed Yeti marks and where the stripes stop at the taper.</p>
-<div class="gallery wide"><figure><img src="../images/mi-cocina-wrap.jpg" alt="Mi Cocina lowball full-wrap stripe artwork recreated to the printer template" loading="lazy" decoding="async" /><figcaption>Lowball wrap artwork, rebuilt to the printer template.</figcaption></figure><figure><img src="../images/mi-cocina-jug-wrap.jpg" alt="Mi Cocina jug full-wrap stripe artwork recreated to the printer template" loading="lazy" decoding="async" /><figcaption>Jug wrap artwork, same stripe system at 64oz scale.</figcaption></figure></div></section>
+<div class="gallery wide"><figure><img src="../images/mi-cocina-wrap.jpg" alt="Mi Cocina lowball full-wrap stripe artwork recreated to the printer template" loading="lazy" decoding="async" width="1400" height="616" style="aspect-ratio:1400/616;width:100%;height:auto;object-position:50% 50%" /><figcaption>Lowball wrap artwork, rebuilt to the printer template</figcaption></figure><figure><img src="../images/mi-cocina-jug-wrap.jpg" alt="Mi Cocina jug full-wrap stripe artwork recreated to the printer template" loading="lazy" decoding="async" width="1400" height="700" style="aspect-ratio:1400/700;width:100%;height:auto;object-position:50% 50%" /><figcaption>Jug wrap artwork, same stripe system at 64oz scale</figcaption></figure></div></section>
 <section class="case-sec reveal" aria-labelledby="case-heading-3"><p class="work-label">03 · Merch line</p><h2 class="p-name" id="case-heading-3">Two directions for what comes next.</h2>
 <p class="p-what">Alongside the production design, I built two alternate directions, a diagonal stripe and a dark band, as concepts for a wider Mi Cocina merch line.</p>
-<div class="gallery wide"><figure><img src="../images/mi-cocina-alt1.jpg" alt="Mi Cocina diagonal stripe merch concept design for a future lowball" loading="lazy" decoding="async" /><figcaption>Diagonal stripe direction, lowball.</figcaption></figure><figure><img src="../images/mi-cocina-alt4.jpg" alt="Mi Cocina dark band merch concept design for a future lowball" loading="lazy" decoding="async" /><figcaption>Dark band direction, lowball.</figcaption></figure><figure><img src="../images/mi-cocina-alt1-jug.jpg" alt="Mi Cocina diagonal stripe merch concept design for a future jug" loading="lazy" decoding="async" /><figcaption>Diagonal stripe direction, jug.</figcaption></figure><figure><img src="../images/mi-cocina-alt4-jug.jpg" alt="Mi Cocina dark band merch concept design for a future jug" loading="lazy" decoding="async" /><figcaption>Dark band direction, jug.</figcaption></figure></div></section>
+<div class="gallery wide"><figure><img src="../images/mi-cocina-alt1.jpg" alt="Mi Cocina diagonal stripe merch concept design for a future lowball" loading="lazy" decoding="async" width="1400" height="700" style="aspect-ratio:1400/700;width:100%;height:auto;object-position:50% 50%" /><figcaption>Diagonal stripe direction, lowball</figcaption></figure><figure><img src="../images/mi-cocina-alt4.jpg" alt="Mi Cocina dark band merch concept design for a future lowball" loading="lazy" decoding="async" width="1400" height="700" style="aspect-ratio:1400/700;width:100%;height:auto;object-position:50% 50%" /><figcaption>Dark band direction, lowball</figcaption></figure><figure><img src="../images/mi-cocina-alt1-jug.jpg" alt="Mi Cocina diagonal stripe merch concept design for a future jug" loading="lazy" decoding="async" width="1400" height="700" style="aspect-ratio:1400/700;width:100%;height:auto;object-position:50% 50%" /><figcaption>Diagonal stripe direction, jug</figcaption></figure><figure><img src="../images/mi-cocina-alt4-jug.jpg" alt="Mi Cocina dark band merch concept design for a future jug" loading="lazy" decoding="async" width="1400" height="700" style="aspect-ratio:1400/700;width:100%;height:auto;object-position:50% 50%" /><figcaption>Dark band direction, jug</figcaption></figure></div></section>
 <section class="case-sec reveal"><p class="p-role"><span>Role</span>Studio Stills · product sourcing · artwork recreation · merch design</p><div class="link-row"><a class="p-link" href="../projects.html"><span class="arr" aria-hidden="true">←</span> All projects</a><a class="p-link" href="../index.html">Home <span class="arr" aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div class="wrap foot-grid"><p class="foot-cta reveal">Building something?<br /><a href="mailto:alyssa@studiostills.io">alyssa@studiostills.io →</a></p>
